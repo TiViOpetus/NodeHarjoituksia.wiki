@@ -22,3 +22,13 @@ pgAgent-palvelun Windows-käyttäjätunnus | postgres
 pgAgent-palvelun salasana | Q2werty
 PgBouncer-hakemisto | C:\Program Files\PgBouncer
 PgBouncer-portti | 6432
+
+## Suojausmuutokset
+Windows-palomuuriin luotiin sääntö, joka sallii TCP-liikenteen porttiin 5432. Se tallennettiin nimellä PostgreSQL sisään tulevan liikenteen sääntöihin (Inbound rules).
+
+Paikallisen lähiverkon (192.168.196.x) koneiden liikennöinti sallittiin lisäämällä `pg_hba.conf`-tiedostoon seuraava asetus:
+
+```shell
+# Allow connections from local network
+host	all		all		192.168.196.0/24	scram-sha-256
+```
