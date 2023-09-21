@@ -4,3 +4,5 @@ Joskus joudutaan muokkaamaan dataa sopivaan muotoon, jotta se voidaan järkeväs
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/e673bbf1-6f0a-4d65-bdc2-ab27c2904881)
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/c82e8603-339a-41fd-b59a-ae53da009b31)
+
+Kuvien laskentataulukoissa alkuperäinen päivämäärä on ollut muotoa `2023-09-20 10:30:00` Se on jaettu päivämääräksi ja kellon ajaksi Tiedot-työkaluryhmän Teksti sarakkeisiin toiminnolla välilyönnistä. Tässä yhteydessä on tärkeää, että luotavien sarakkeiden tietotyypiksi määritellään teksti, ei yleinen. Tämän jälkeen sarakkeet yhdistetään katenointioperaattorilla `&` aikaleimaksi, jossa on `T` päivän ja kellonajan välissä ja `Z` UTC-ajan tunnisteena. Desimaalipilkku on vaihdettu desimaalipisteeksi `VAIHDA()`funktion avulla. Muunnosten jälkeen tiedot on kopioitu ja liitetty arvoina toiseen laskentataulukkoon, joka tallenetaan sarkainerotelluksi tesktitiedostoksi.
