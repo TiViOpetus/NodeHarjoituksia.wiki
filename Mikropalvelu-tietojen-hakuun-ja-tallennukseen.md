@@ -30,6 +30,22 @@ cron.schedule('* * * * *', () => {
     console.log('This will be executed every minute')
 });
 ```
+Tunneittain suoritettava ajastin voidaan tehdä seuraavasti:
+
+```javascript
+// A test to check sceduler: run it every hour
+cron.schedule('0 * * * *', () => {
+    console.log('This will be executed every hour')
+});
+```
+Merkkijonomallia kannattaa usein lukea oikalta vasemmalle: kaikkina viikonpäivinä, kaikkina kuukausina, kaikkina päivinä, kaikkina tunteina , kun minuutit ovat 00. Sallittuja arvoja ovat
+
+* sekunnit ja minuutit 0-59
+* tunnit 0 - 23
+* päivät 1 - 31
+* kuukaudet 1 - 12
+* viikonpäivät 0 - 7, jossa 0 ja 7 on sunnuntai
+
 
 Viiden minuutin välein suoritettava ajastin näyttäisi seuraavalta:
 
