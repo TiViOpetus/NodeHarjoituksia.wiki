@@ -55,6 +55,22 @@ cron.schedule('*/5 * * * *', () => {
     console.log('This will be executed 5 minutes interval')
 });
 ```
+Tiettyinä tunteina suoritettavat operaatiot voitaisiin ajastaa seuraavasti:
+
+```javascript
+// Running the task every full hour according to a list
+cron.schedule('0 15,19,22 * * *', () => {
+    console.log("This will be executed at 3, 7 and 10 o'clock PM")
+});
+```
+Jos on tarpeen suorittaa operaatio tasatunnein tietyllä aikavälillä, voi käyttää seuraavaa muotoa:
+
+```javascript
+// Runnig the task hourly between 15 and 20
+cron.schedule('0 15-20 * * *', () => {
+    console.log("This will be executed every hour from 3 to 8 o'clock PM")
+});
+```
 Ajastetut operaatiot voivat myös epäonnistua. Siitä syystä on hyvä käyttää aina virheenkäsittelyrakennetta ajastusfunktion sisällä:
 
 ```javascript
