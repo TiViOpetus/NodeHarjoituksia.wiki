@@ -1,0 +1,52 @@
+# Mikropalvelu
+Hintatietojen haku ja tallennus tietokantaan toteutetaan erillisellä mikropalvelulla, jossa hyödynnetään ajastinkirjastoa sekä PostgreSQL-kirjastoa.
+
+## Ajastaminen
+Eräs vaihtoehto julkaistujen sähkänhintatietojen hakemiseen haluttuun aikaan on **node-cron**-kirjasto. Sen syntaksi noudaattaa alunperin UNIX-käytöjärjestelmästä Linux-jakeluihin tuodun Crontab-ajastimen syntaksia. Seuraavissa koodikatkelmissa on esimerkkejä ajastusten toteuttamisesta.
+
+```javascript
+/* A MICROSERVICE FOR SCHEDULING DATA IMPORTS FROM PORSSISAHKO.NET API 
+New data is available daily at 12.00 UTC 14.00 localt time or 15.00 when
+daylight saving time or summer time is on. */
+
+// LIBRARIES AND MODULES
+
+const cron = require('node-cron') // The scheduling library
+
+// Run a function every day at 15:30 
+cron.schedule('30 15 * * *', () => {
+    console.log('This will be executed daily at 15:30')
+});
+```
+Esimerkin koodissa ajastimelle annetaan merkkijono, joka on muotoa `min h pv kk viikonpäivä` Tähdellä `*` merkitty ajanhetki voi olla mikä tahansa. Merkkijonon ensimmäiseksi tiedoksi voi halutessaan lisätä sekunnit, mutta ajastimet eivät käytännössä sovellu tiheisiin tai erittäin tarkasti tiettynä aikana suoritettaviin tehtäviin. Siksi oletuksena pienin aikayksikkö on minuutti. Esimerkin merkkijonon malli (string pattern) `30 15 * * *` asettaa minuttien arvoksi 30 ja tuntien arvoksi 15. Päivä, kuukausi ja viikonpäivä saavat olla mitä tahansa. `*` on yleisesti käytetty mitä tahansa merkkijonoa tarkoittava lyhenne eli ns. jokerimerkki (wild char).
+
+Arvoksi voi myös antaa listan pilkkuja käyttämällä tai välin tavuviivan avulla. `/`-merkillä voi määritellä toistoja.
+
+Kerran minuutissa suoritettava ajastus tehdään määrittelemällä kaikkiin aikayksiköihin `*`
+
+```javascript
+// A test to check sceduler: run it every minute
+cron.schedule('* * * * *', () => {
+    console.log('This will be executed every minute')
+});
+```
+
+Viiden minuutin välein suoritettava ajastin näyttäisi seuraavalta:
+
+```javascript
+// A test to check sceduler: run it every 5 minutes
+cron.schedule('*/5 * * * *', () => {
+    console.log('This will be executed 5 minutes interval')
+});
+```
+Ajastetut operaatiot voivat myös epäonnistua. Siitä syystä on hyvä käyttää aina virheenkäsittelyrakennetta ajastusfunktion sisällä:
+
+```javascript
+// Use error handling when running a task
+cron.schedule('30 15 * * *', () => {
+    try {
+        console.log('This will be executed daily at 15:30')}
+    catch (error) {
+        console.log('An error occurred') }
+    });
+```
