@@ -50,3 +50,4 @@ cron.schedule('30 15 * * *', () => {
         console.log('An error occurred') }
     });
 ```
+Virheiden seurantaan voi määritellä globaalin muuttujan, johon virhetieto tallennetaan. Joskus halutaan, että virhetieto tallennetaan levylle, esim. lipputiedoston muodossa. Tällöin luodaan erillinen tiedosto, esim. `error.lck`, mikäli virhe tapahtuu. Kun virhe poistuu, tiedosto poistetaan tiedostojärjestelmästä. Tällä saavutetaan se, että tieto virheestä säilyy myös ohjelman suorituksen päätyttyä. (Esim. VMWare tekee näin). Jos virheet ovat yleisiä, käytetään usein virhelaskureita, jolloin voidaan seurata sitä kuinka monta yritystä tarvittiin, ennen kuin operaatio onnistui. Laskuria käyttämällä voidaan helposti toteuttaa aikakatkaisutoiminto (timeout). Esim. jos virhelaskurin arvoksi tulee 1000, lopetetaan yrittäminen ja annetaan siitä erillinen virheilmoitus.
