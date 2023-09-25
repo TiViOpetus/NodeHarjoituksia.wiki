@@ -160,7 +160,17 @@ console.log('tallennettiin seuraavat tiedot', res.rows[0]);
 ``` 
 INSERT-lauseeseen on myös lisätty komento `RETURNING *`, jolla saadaan näkymään tallennuksen tulosjoukon kaikki rivit. Kirjasto palauttaa tulosjoukon vektorimuodossa. Ensimmäinen tietue (rivi) on luettavissa `rows[0]`-ominaisuudesta.
 
-Aikaisemmin rakennettiin koodi porssisahko.net-palvelun tietojen hakemiseen. Sen perusteella on helppo luoda oma kirjasto, jonka avulla tietojen noutaminen hoidetaa. Se voisi näyttää seuraavalta:
+Aikaisemmin rakennettiin koodi porssisahko.net-palvelun tietojen hakemiseen. Se tuotti JSON-objektin, jonka alku näyttää seuraavalta:
+```json
+{
+  prices: [
+    {
+      price: -0.004,
+      startDate: '2023-09-26T21:00:00.000Z',
+      endDate: '2023-09-26T22:00:00.000Z'   
+    },
+```
+Kun datan rakenne tunnetaan on helppo luoda vanhasta koodista oma kirjasto, jonka avulla tietojen noutaminen hoidetaan. Se voisi näyttää seuraavalta:
 
 ```javascript
 // FETCH ELECTRICITY PRICE DATA FROM PORSSISAHKO.NET
