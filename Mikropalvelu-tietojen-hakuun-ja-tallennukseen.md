@@ -161,7 +161,7 @@ console.log('tallennettiin seuraavat tiedot', res.rows[0]);
 INSERT-lauseeseen on myös lisätty komento `RETURNING *`, jolla saadaan näkymään tallennuksen tulosjoukon kaikki rivit. Kirjasto palauttaa tulosjoukon vektorimuodossa. Ensimmäinen tietue (rivi) on luettavissa `rows[0]`-ominaisuudesta.
 
 Aikaisemmin rakennettiin koodi porssisahko.net-palvelun tietojen hakemiseen. Se tuotti JSON-objektin, jonka alku näyttää seuraavalta:
-```json
+```javascript
 {
   prices: [
     {
@@ -232,7 +232,7 @@ cron.schedule('*/5 15 * * *', () => {
     // If the date of last sucessfull fetch is not the current day, fetch data
     if (lastFethcedDate != dateStr) {
       getPrices.fetchLatestPriceData().then((json) => {
-        //loop trough prices data and pick starDate and price elements
+        //loop trough prices data and pick startDate and price elements
         json.prices.forEach(async (element) => {
           let values = [element.startDate, element.price];
 
