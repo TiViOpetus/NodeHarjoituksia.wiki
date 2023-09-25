@@ -147,3 +147,15 @@ let price = 0.03
 pool.query('INSERT INTO public.hourly_price (timeslot, price) VALUES ($1, $2)', [time, price])
 
 ```
+SQL-lause saattaa oll melko pitkä, jolloin sen ja siihen liittyvät arvot voi kirjoittaa erillisiin muuttujiin, jolloin koodista tulee luettavampaa. Sovelluksessamme voitaisiin käyttää pelkästään synkronisia operaatioita, koska yht'aikaisia käyttäjiä ei ole. Normaalisti kuitenkin pyritään kirjoittamaan  asynkronista koodia. Seuraavassa koodikatkelmassa on parannettu versio edellisestä:
+
+```javascript
+// Another way to write SQL clause and use asyncroneous operation
+
+const sqlClause = 'INSERT INTO public.hourly_price (timeslot, price) VALUES ($1, $2) RETURNING *';
+let values = ['2023-09-25T12:30:00Z', 0.03];
+
+const res = await pool.query(sqlClause, values);
+console.log('tallennettiin seuraavat tiedot', res.rows[0]);
+``` 
+INSERT-lauseeseen on myös lisätty komento `RETURNING *`, jolla saadaan näkymään tallennuksen tulosjoukon kaikki rivit. Kirjasto palauttaa tulosjoukon vektorimuodossa. Ensimmäinen tietue (rivi) on luettavissa `rows[0]-ominaisuudesta.
