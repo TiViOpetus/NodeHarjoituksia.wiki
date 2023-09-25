@@ -2,7 +2,7 @@
 Hintatietojen haku ja tallennus tietokantaan toteutetaan erillisellä mikropalvelulla, jossa hyödynnetään ajastinkirjastoa sekä PostgreSQL-kirjastoa.
 
 ## Ajastaminen
-Eräs vaihtoehto julkaistujen sähkänhintatietojen hakemiseen haluttuun aikaan on **node-cron**-kirjasto. Sen syntaksi noudaattaa alunperin UNIX-käytöjärjestelmästä Linux-jakeluihin tuodun Crontab-ajastimen syntaksia. Seuraavissa koodikatkelmissa on esimerkkejä ajastusten toteuttamisesta.
+Eräs vaihtoehto julkaistujen sähkön hintatietojen hakemiseen haluttuun aikaan on **node-cron**-kirjasto. Sen syntaksi noudaattaa alunperin UNIX-käytöjärjestelmästä Linux-jakeluihin tuodun Crontab-ajastimen syntaksia. Seuraavissa koodikatkelmissa on esimerkkejä ajastusten toteuttamisesta.
 
 ```javascript
 /* A MICROSERVICE FOR SCHEDULING DATA IMPORTS FROM PORSSISAHKO.NET API 
@@ -87,7 +87,7 @@ Virheiden seurantaan voi määritellä globaalin muuttujan, johon virhetieto tal
 Seuraavassa koodikatkelmassa on eräs ratkaisu tiedon hakemiseksi uudelleen, mikä sitä ei saada heti julkaisuhetken jälkeen:
 
 ```javascript
-// Fetch data and try again in 5 minute intervals if attempt fails
+// Fetch data and try again in 5 minute intervals if an attempt fails
 
 // Use a date variable to keep track of successfull data retrievals
 let lastFethcedDate = '1.1.2023' // Initial value, in production use settings file
