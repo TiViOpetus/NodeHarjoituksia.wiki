@@ -118,7 +118,7 @@ cron.schedule('*/5 15 * * *', () => {
 ```
 # Tietokantayhteys
 
-Haettava data tallennetaan tietokantaan. Seuraavassa esimerkissä on käytetty `pg-pool`-kirjastoa datan tallentamiseen. Tietokannan käyttäminen on varsin yksinkertaista, koska useiden yhtäaikaisten käyttäjien tukea ei tarvita. Sovellus itse kirjoittaa hintatiedot tietokantaan, eikä käyttäjä edes pääse ohjaamaan sovelluksen toimintaa. Seuraavassa koodikatkelmassa otetaan kirjasto käyttöön ja muodostetaan tietokantayhteys:
+Haettava data tallennetaan tietokantaan. Seuraavassa esimerkissä on käytetty `pg-pool`-kirjastoa datan tallentamiseen. Kirjasto asennetaan komennolla `npm install pg-pool pg`. Tietokannan käyttäminen on varsin yksinkertaista, koska useiden yhtäaikaisten käyttäjien tukea ei tarvita. Sovellus itse kirjoittaa hintatiedot tietokantaan, eikä käyttäjä edes pääse ohjaamaan sovelluksen toimintaa. Seuraavassa koodikatkelmassa otetaan kirjasto käyttöön ja muodostetaan tietokantayhteys:
 
 ```javascript
 // DATABASE OPERATIOS TO SAVE DATA FROM PORSSISAHKO.NET
@@ -158,4 +158,4 @@ let values = ['2023-09-25T12:30:00Z', 0.03];
 const res = await pool.query(sqlClause, values);
 console.log('tallennettiin seuraavat tiedot', res.rows[0]);
 ``` 
-INSERT-lauseeseen on myös lisätty komento `RETURNING *`, jolla saadaan näkymään tallennuksen tulosjoukon kaikki rivit. Kirjasto palauttaa tulosjoukon vektorimuodossa. Ensimmäinen tietue (rivi) on luettavissa `rows[0]-ominaisuudesta.
+INSERT-lauseeseen on myös lisätty komento `RETURNING *`, jolla saadaan näkymään tallennuksen tulosjoukon kaikki rivit. Kirjasto palauttaa tulosjoukon vektorimuodossa. Ensimmäinen tietue (rivi) on luettavissa `rows[0]`-ominaisuudesta.
