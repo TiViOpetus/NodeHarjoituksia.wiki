@@ -285,7 +285,7 @@ cron.schedule('*/5 15 * * *', () => {
 ```
 # Esimerkkidata 
 Porssisahko.net:n rajapinnasta saatava data näyttää seuraavalta. Kysely näyttää tiedot 48 tunnilta:
-```json
+```javascript
 {
   prices: [
     {
