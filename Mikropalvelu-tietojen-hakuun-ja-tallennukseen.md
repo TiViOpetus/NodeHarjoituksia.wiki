@@ -283,7 +283,19 @@ cron.schedule('*/5 15 * * *', () => {
 });
 
 ```
-> :warning: Palvelu palauttaa datan 48 tunnin ajanjaksolta. Tästä syystä päivittäinen haku saattaa tuottaa tietoja, jotka on jo tallennettu tietokantaan. Eheys sääntöjen mukaisesti samalle ajanhetkelle voi kuitenkin tallentaa hintatiedon vain kerran. Tämä aiheuttaa kyselyssä virhetilanteen. Jotta se ei aiheuttaisi sovelluksen kaatumista, tallennusoperaatio kannattaa sijoittaa virheenkäsittelyrakenteen sisälle. 
+> :warning: Palvelu palauttaa datan 48 tunnin ajanjaksolta. Tästä syystä päivittäinen haku saattaa tuottaa tietoja, jotka on jo tallennettu tietokantaan. Eheyssääntöjen mukaisesti samalle ajanhetkelle voi kuitenkin tallentaa hintatiedon vain kerran. Tämä aiheuttaa kyselyssä virhetilanteen. Jotta se ei aiheuttaisi sovelluksen kaatumista, tallennusoperaatio kannattaa sijoittaa virheenkäsittelyrakenteen sisälle. 
+
+```javascript
+
+// Run the insert command and echo results to the console
+try {
+     const res = await pool.query(sqlClause, values);
+     console.log('The following data has been saved', res.rows[0]);
+}
+catch (error) {
+     console.log('Error inserting data to database', error);
+}
+```
 
 # Esimerkkidata 
 Porssisahko.net:n rajapinnasta saatava data näyttää seuraavalta. Kysely näyttää tiedot 48 tunnilta:
