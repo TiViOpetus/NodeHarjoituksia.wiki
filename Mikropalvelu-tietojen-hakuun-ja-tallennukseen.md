@@ -155,10 +155,10 @@ const Pool = require('pg').Pool;
 
 // Create a pool object with connection details, by default 10 concurrent users
 const pool = new Pool({
-    user: 'postgres', // In production allways create a new user for the app
+    user: 'postgres', // In production always create a new user for the app
     password: 'Q2werty',
     host: '192.168.196.10', // Or localhost or 127.0.0.1 if in the same computer
-    database: 'electricity_prices',
+    database: 'smarthome',
     port: 5432
 });
 
