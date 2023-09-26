@@ -116,6 +116,33 @@ cron.schedule('*/5 15 * * *', () => {
     }
 });
 ```
+## Aikakatkaisu
+Tietoliikenteessä, esim. yhteydessä mikropalvelustamme porssisahko.net:n palveluun, saattaa tapahtua virheitä, tai liikennekatkoksia. Tästä syystä on järkevää määritellä aikakatkaisu (timeout). Yritetään suorittaa operaatiota tietty aika. Jos operaatio ei onnistu annetaan aikakatkaisu. Se on virhetilanne, johon voidaan reagoida. Ilman aikakatkausua, kun kyseessä on synkroninen operaatio, koko sovellus jumiutuu, mikäli yhteyttä ei saada muodostettua. Seuraavassa esimerkissä on määritelty aikakatkaisu:
+
+```javascript
+// Construct 4 minutes timeout in ms because interval is 5 minutes
+const maxDuration = 1000 * 60 * 4; 
+
+// Create scheduled task recurring in 5 minut intervals
+cron.schedule('0/5 15 * * *', async () => {
+    try {
+        // Create a timestamp for start time
+        const startTime = Date.now();
+        console.log('Started fetching prices');
+    
+        // If it takes more than 4 minutes throw timeout error
+        if (Date.now() - startTime > maxDuration) {
+            throw 'timeout';
+        };
+        
+    }
+    catch (error) {
+        console.log('An error occured:', error);
+    }
+    
+    });
+```
+
 # Tietokantayhteys
 
 Haettava data tallennetaan tietokantaan. Seuraavassa esimerkissä on käytetty `pg-pool`-kirjastoa datan tallentamiseen. Kirjasto asennetaan komennolla `npm install pg-pool pg`. Tietokannan käyttäminen on varsin yksinkertaista, koska useiden yhtäaikaisten käyttäjien tukea ei tarvita. Sovellus itse kirjoittaa hintatiedot tietokantaan, eikä käyttäjä edes pääse ohjaamaan sovelluksen toimintaa. Seuraavassa koodikatkelmassa otetaan kirjasto käyttöön ja muodostetaan tietokantayhteys:
@@ -158,7 +185,7 @@ let values = ['2023-09-25T12:30:00Z', 0.03];
 const res = await pool.query(sqlClause, values);
 console.log('tallennettiin seuraavat tiedot', res.rows[0]);
 ``` 
-`$1` ja `$2` ovat paikkamerkkimuuttujia `values`-muuttujan arvoille. INSERT-lauseeseen on myös lisätty komento `RETURNING *`, jolla saadaan näkymään tallennuksen tulosjoukon kaikki rivit. Kirjasto palauttaa tulosjoukon vektorimuodossa. Ensimmäinen tietue (rivi) on luettavissa `rows[0]`-ominaisuudesta.
+`$1` ja `$2` ovat paikkamerkkimuuttujia `values`-muuttujan arvoille. INSERT-lauseeseen on myös lisätty komento `RETURNING *`, jolla saadaan näkymään tallennuksen tulosjoukon kaikki rivit. Kirjasto palauttaa tulosjoukon vektorimuodossa. Ensimmäinen tietue (rivi) on luettavissa `rows[0]`-ominaisuudesta. Sarakkeita voi käsitellä ominaisuudella `field[]`. Ensimmäinen sarake on `field[0]`. Sarakkeen nimen saa selville sarakkeen `name` ominaisuudesta, esim. `field[3].name`. Tulosjoukon rivimäärän puolestaan voi selvittää `rowCount`-ominaisuuden avulla. Jos tulosjoukko on tyhjä, rivimäärän arvona on `null`.
 
 > :warning: `RETURNING`-komento ei kuulu standardoituihin SQL-komentoihin. PostgreSQL tukee sitä versiosta 11 alkaen.
 
