@@ -117,7 +117,7 @@ cron.schedule('*/5 15 * * *', () => {
 });
 ```
 ## Aikakatkaisu
-Tietoliikenteessä, esim. yhteydessä mikropalvelustamme porssisahko.net:n palveluun, saattaa tapahtua virheitä, tai liikennekatkoksia. Tästä syystä on järkevää määritellä aikakatkaisu (timeout). Yritetään suorittaa operaatiota tietty aika. Jos operaatio ei onnistu annetaan aikakatkaisu. Se on virhetilanne, johon voidaan reagoida. Ilman aikakatkausua, kun kyseessä on synkroninen operaatio, koko sovellus jumiutuu, mikäli yhteyttä ei saada muodostettua. Seuraavassa esimerkissä on määritelty aikakatkaisu:
+Tietoliikenteessä, esim. yhteydessä mikropalvelustamme porssisahko.net:n palveluun, saattaa tapahtua virheitä tai liikennekatkoksia. Tästä syystä on järkevää määritellä aikakatkaisu (timeout). Yritetään suorittaa operaatiota tietty aika. Jos operaatio ei onnistu annetaan aikakatkaisu. Se on virhetilanne, johon voidaan reagoida. Ilman aikakatkausua, kun kyseessä on synkroninen operaatio, koko sovellus jumiutuu, mikäli yhteyttä ei saada muodostettua. Ajastetut pitkäkestoiset toiminnot kannattaa lisäksi määritellä asynkronisiksi. Seuraavassa esimerkissä on määritelty aikakatkaisu:
 
 ```javascript
 // Construct 4 minutes timeout in ms because interval is 5 minutes
