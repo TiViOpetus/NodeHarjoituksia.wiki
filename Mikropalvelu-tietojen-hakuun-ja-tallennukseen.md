@@ -158,7 +158,9 @@ let values = ['2023-09-25T12:30:00Z', 0.03];
 const res = await pool.query(sqlClause, values);
 console.log('tallennettiin seuraavat tiedot', res.rows[0]);
 ``` 
-INSERT-lauseeseen on myös lisätty komento `RETURNING *`, jolla saadaan näkymään tallennuksen tulosjoukon kaikki rivit. Kirjasto palauttaa tulosjoukon vektorimuodossa. Ensimmäinen tietue (rivi) on luettavissa `rows[0]`-ominaisuudesta.
+`$1` ja `$2` ovat paikkamerkkimuuttujia `values`-muuttujan arvoille. INSERT-lauseeseen on myös lisätty komento `RETURNING *`, jolla saadaan näkymään tallennuksen tulosjoukon kaikki rivit. Kirjasto palauttaa tulosjoukon vektorimuodossa. Ensimmäinen tietue (rivi) on luettavissa `rows[0]`-ominaisuudesta.
+
+> :warning: `RETURNING`-komento ei kuulu standardoituihin SQL-komentoihin. PostgreSQL tukee sitä versiosta 11 alkaen.
 
 Aikaisemmin rakennettiin koodi porssisahko.net-palvelun tietojen hakemiseen. Se tuotti JSON-objektin, jonka alku näyttää seuraavalta:
 ```javascript
