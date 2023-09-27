@@ -315,7 +315,38 @@ Data has been successfully retrieved earlier today
 Data has been successfully retrieved earlier today
 Data has been successfully retrieved earlier today
 ```
+ESM-totetutus olisi hyvin suoraviivainen ja yksinkertainen. Valitettavasti yksinkertaiset ajastuskirjastot `node-cron` ja `node-scheduler` ovat CJS-kirjastoja. Toisessa tilanteessa tietokantaa voitaisiin käyttää seuraavasti. Huomaa, että kirjaston käyttökomento poikkeaa hieman dokumentaatiosta:
+```javascript
+// DATABASE OPERATIOS TO SAVE DATA FROM PORSSISAHKO.NET
+// ====================================================
 
+// LIBRARIES AND MODULES
+import  pkg  from 'pg' // ATTENTION This is an ES Module
+const {Pool} = pkg
+
+// Create a pool object with connection details, by default 10 concurrent users
+const pool = new Pool({
+    user: 'postgres', // In production allways create a new user for the app
+    password: 'Q2werty',
+    host: 'localhost', // Localhost or 127.0.0.1 if in the same computer
+    database: 'smarthome',
+    port: 5432
+})
+
+// Insert a new record to hourly_price table, direct approach
+let time = '2023-09-25T12:30:00Z'
+let price = 0.03
+
+pool.query('INSERT INTO public.hourly_price (timeslot, price) VALUES ($1, $2)', [time, price])
+
+// Another way to write SQL clause and use asyncroneous operation
+
+const sqlClause = 'INSERT INTO public.test2_hourly_price (timeslot, price) VALUES ($1, $2) RETURNING *';
+let values = ['2023-09-25T12:30:00Z', 0.03];
+
+const res = await pool.query(sqlClause, values);
+console.log('tallennettiin seuraavat tiedot', res.rows[0]);
+```
 # Esimerkkidata 
 Porssisahko.net:n rajapinnasta saatava data näyttää seuraavalta. Kysely näyttää tiedot 48 tunnilta:
 ```javascript
