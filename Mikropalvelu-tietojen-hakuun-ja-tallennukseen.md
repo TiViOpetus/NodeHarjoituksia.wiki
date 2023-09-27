@@ -350,7 +350,7 @@ console.log('tallennettiin seuraavat tiedot', res.rows[0]);
 ES-moduulien käytöstä on muistettava mainita `package.json`tiedostossa:
 
 ```javascript
-
+{
   "name": "esm-pgmicroservice",
   "version": "1.0.0",
   "description": "Test app for ES modules for PostgreSQL",
@@ -366,5 +366,5 @@ ES-moduulien käytöstä on muistettava mainita `package.json`tiedostossa:
     "pg-pool": "^3.6.1"
   }
 }
-
+  
 ```
