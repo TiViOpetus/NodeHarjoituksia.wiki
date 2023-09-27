@@ -272,9 +272,8 @@ cron.schedule('*/5 14 * * *', () => {
         json.prices.forEach(async (element) => {
           let values = [element.startDate, element.price];
 
-          // Build a SQL clause to insert values into table
-          const sqlClause = 'INSERT INTO public.test2_hourly_price VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING *'; 
-
+          // Build a SQL clauset to insert values into table
+          const sqlClause = 'INSERT INTO public.hourly_price VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING *'; 
           // Function for running SQL operations asyncroneously
           const runQuery = async () => {
             let resultset = await pool.query(sqlClause, values);
@@ -284,19 +283,15 @@ cron.schedule('*/5 14 * * *', () => {
           runQuery().then((resultset) => console.log(resultset.rows[0]))
         });
       });
-
       lastFethcedDate = dateStr; // Set fetch date to current date
       console.log('Fethed at', lastFethcedDate)
-
     } else {
       console.log('Data has been successfully retrieved earlier today');
     }
-
   } catch (error) {
     console.log('An error occurred, trying again in 5 minutes until 4 PM');
   }
 });
-
 
 ```
 > :warning: Palvelu palauttaa datan 48 tunnin ajanjaksolta. Tästä syystä päivittäinen haku saattaa tuottaa tietoja, jotka on jo tallennettu tietokantaan. Eheyssääntöjen mukaisesti samalle ajanhetkelle voi kuitenkin tallentaa hintatiedon vain kerran. Tämä aiheuttaa kyselyssä virhetilanteen. Jotta se ei aiheuttaisi sovelluksen kaatumista, siihen kannattaa varautua `INSERT`-lauseessa. Tavanomainen virheenkäsittely try-catch-rakenteen avulla ei välttämättä toimi oletetulla tavalla.
