@@ -296,6 +296,21 @@ catch (error) {
      console.log('Error inserting data to database', error);
 }
 ```
+Edellisen esimerkin ohjelma tulostaa konsolille seuraavan laisia tietoja:
+```
+PS C:\Users\MikaV\Documents\GitHub\NodeHarjoituksia> node .\microservice.js
+Started fething price data 
+Fethed at 27/09/2023
+{ timeslot: 2023-09-28T19:00:00.000Z, price: '0.208' }
+{ timeslot: 2023-09-28T11:00:00.000Z, price: '4.953' } 
+{ timeslot: 2023-09-28T21:00:00.000Z, price: '-0.065' }
+{ timeslot: 2023-09-28T20:00:00.000Z, price: '0.007' }
+...
+{ timeslot: 2023-09-28T18:00:00.000Z, price: '0.34' }
+Data has been successfully retrieved earlier today
+Data has been successfully retrieved earlier today
+Data has been successfully retrieved earlier today
+```
 
 # Esimerkkidata 
 Porssisahko.net:n rajapinnasta saatava data näyttää seuraavalta. Kysely näyttää tiedot 48 tunnilta:
