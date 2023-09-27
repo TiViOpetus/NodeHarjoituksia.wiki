@@ -163,7 +163,7 @@ const pool = new Pool({
 });
 
 ```
-Tiedon tallennus tapahtuu `pool`-olion `query`-metodin avulla. Metodi käyttää argumenttina SQL-lausetta ja siihen liittyviä arvoja: 
+Tiedon tallennus tapahtuu `pool`-olion `query`-metodin avulla. Metodi käyttää argumenttina SQL-lausetta ja siihen liittyviä arvoja. ES-moduulia käyttämällä tämä onnistuu suoraan: 
 
 ```javascript
 // Insert a new record to hourly_price table, direct approach
@@ -188,6 +188,32 @@ console.log('tallennettiin seuraavat tiedot', res.rows[0]);
 
 > :warning: `RETURNING`-komento ei kuulu standardoituihin SQL-komentoihin. PostgreSQL tukee sitä versiosta 11 alkaen.
 
+Common JS -toteutuksessa joudutaan kirjoittamaan hieman lisää koodia. Hakukysely voidaan tehdä perinteisellä tavalla seuraavasti:
+
+```javascript
+// Define embedded SQL
+let sqlClause = 'SELECT * FROM public.hourly_price'
+
+// Define the query returning an error message or resultset
+const query1 = pool.query(sqlClause, (error, results) => {
+if (error) {
+    throw error;
+}
+console.log(results.rows);
+});
+```
+Vastaava asynkroninen Common JS -ratkaisu voisi olla seuraava: 
+
+```javascript
+// Another way to write SQL clause and use asyncroneous operation
+
+const sqlClause = 'INSERT INTO public.test2_hourly_price (timeslot, price) VALUES ($1, $2) RETURNING *';
+let values = ['2023-09-25T12:30:00Z', 0.03];
+
+const res = await pool.query(sqlClause, values);
+console.log('tallennettiin seuraavat tiedot', res.rows[0]);
+
+```
 Aikaisemmin rakennettiin koodi porssisahko.net-palvelun tietojen hakemiseen. Se tuotti JSON-objektin, jonka alku näyttää seuraavalta:
 ```javascript
 {
@@ -198,28 +224,7 @@ Aikaisemmin rakennettiin koodi porssisahko.net-palvelun tietojen hakemiseen. Se 
       endDate: '2023-09-26T22:00:00.000Z'   
     },
 ```
-Kun datan rakenne tunnetaan on helppo luoda vanhasta koodista oma kirjasto, jonka avulla tietojen noutaminen hoidetaan. Se voisi näyttää seuraavalta:
-
-```javascript
-// FETCH ELECTRICITY PRICE DATA FROM PORSSISAHKO.NET
-// =================================================
-
-// Set the URL for API endpoint: latest prices at 14.00 EET or 15.00 at Finnish summer
-const LATEST_PRICES_ENDPOINT = 'https://api.porssisahko.net/v1/latest-prices.json';
-
-/* Create a promise for reading data from the API in the background
- and return it as json when ready */
-async function fetchLatestPriceData() {
-    const response = await fetch(LATEST_PRICES_ENDPOINT);
-    const json = await response.json()
-    return json;
-}
-
-module.exports = {
-    fetchLatestPriceData
-}
-```
-Yhdistelemällä edellisten esimerkkien koodia, saadaan jo varsin toimiva runko mikropalvelulle:
+Kun datan rakenne tunnetaan on helppo luoda vanhasta koodista oma kirjasto, jonka avulla tietojen noutaminen hoidetaan. Se voisi näyttää Common JS -toteutuksena seuraavalta:
 
 ```javascript
 // LIBRARIES AND MODULES
@@ -239,12 +244,13 @@ const getPrices = require('./getNewPrices');
 
 // Create a new pool for Postgres connections
 const pool = new Pool({
-  user: 'postgres', // In production always create a new user for the app
+  user: 'postgres', // In production allways create a new user for the app
   password: 'Q2werty',
-  host: '192.168.196.10', // Or localhost or 127.0.0.1 if in the same computer
+  host: 'localhost', // Or localhost or 127.0.0.1 if in the same computer
   database: 'smarthome',
-  port: 5432,
+  port: 5432
 });
+
 // GET, PROCESS AND SAVE DATA
 // --------------------------
 
@@ -252,49 +258,52 @@ const pool = new Pool({
 let lastFethcedDate = '1.1.2023'; // Initial value, in production use settings file
 
 // Try to run an operation in 5 minute intervals from 3 to 4 PM
-cron.schedule('*/5 15 * * *', () => {
+cron.schedule('*/5 14 * * *', () => {
   try {
     let timestamp = new Date(); // Get the current timestamp
     let dateStr = timestamp.toLocaleDateString(); // Take datepart of the timestamp
 
     // If the date of last sucessfull fetch is not the current day, fetch data
     if (lastFethcedDate != dateStr) {
+      console.log('Started fething price data ');
       getPrices.fetchLatestPriceData().then((json) => {
-        //loop trough prices data and pick startDate and price elements
+
+        //loop trough prices data and pick starDate and price elements
         json.prices.forEach(async (element) => {
           let values = [element.startDate, element.price];
 
-          // Build a SQL clauset to insert values into table
-          const sqlClause =
-            'INSERT INTO public.hourly_price VALUES ($1, $2) RETURNING *';
+          // Build a SQL clause to insert values into table
+          const sqlClause = 'INSERT INTO public.test2_hourly_price VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING *'; 
 
-          // Run the insert command and echo results to the console
-          const res = await pool.query(sqlClause, values);
-          console.log('The following data has been saved', res.rows[0]);
+          // Function for running SQL operations asyncroneously
+          const runQuery = async () => {
+            let resultset = await pool.query(sqlClause, values);
+            return resultset;
+          }
+          // Call queryfunction and echo results to console
+          runQuery().then((resultset) => console.log(resultset.rows[0]))
         });
       });
+
       lastFethcedDate = dateStr; // Set fetch date to current date
+      console.log('Fethed at', lastFethcedDate)
+
     } else {
       console.log('Data has been successfully retrieved earlier today');
     }
+
   } catch (error) {
     console.log('An error occurred, trying again in 5 minutes until 4 PM');
   }
 });
 
+
 ```
-> :warning: Palvelu palauttaa datan 48 tunnin ajanjaksolta. Tästä syystä päivittäinen haku saattaa tuottaa tietoja, jotka on jo tallennettu tietokantaan. Eheyssääntöjen mukaisesti samalle ajanhetkelle voi kuitenkin tallentaa hintatiedon vain kerran. Tämä aiheuttaa kyselyssä virhetilanteen. Jotta se ei aiheuttaisi sovelluksen kaatumista, tallennusoperaatio kannattaa sijoittaa virheenkäsittelyrakenteen sisälle. 
+> :warning: Palvelu palauttaa datan 48 tunnin ajanjaksolta. Tästä syystä päivittäinen haku saattaa tuottaa tietoja, jotka on jo tallennettu tietokantaan. Eheyssääntöjen mukaisesti samalle ajanhetkelle voi kuitenkin tallentaa hintatiedon vain kerran. Tämä aiheuttaa kyselyssä virhetilanteen. Jotta se ei aiheuttaisi sovelluksen kaatumista, siihen kannattaa varautua `INSERT`-lauseessa. Tavanomainen virheenkäsittely try-catch-rakenteen avulla ei välttämättä toimi oletetulla tavalla.
 
 ```javascript
+sqlClause = 'INSERT INTO public.hourly_price VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING *`
 
-// Run the insert command and echo results to the console
-try {
-     const res = await pool.query(sqlClause, values);
-     console.log('The following data has been saved', res.rows[0]);
-}
-catch (error) {
-     console.log('Error inserting data to database', error);
-}
 ```
 Edellisen esimerkin ohjelma tulostaa konsolille seuraavan laisia tietoja:
 ```
