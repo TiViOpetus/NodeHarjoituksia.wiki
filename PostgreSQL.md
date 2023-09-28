@@ -40,11 +40,30 @@ Salli yhteydet
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/bca06a88-14d0-4c7f-ade9-458dad8e2106)
 
-Määrittele, missä verkoissa yhteys sallitaan: 1. Kun kone on liitetty toimialueeseen, 2. yksityisissä verkoissa, kuten työryhmissä kotona tai työpaikalla, tai julkisissa verkoissa. Huomaa, että VMWarea käytettäessä saattaa käydä niin, että toimialueverkko (domain) voi muuttua yksityiseksi verkoksi (private) koneen sammuttamisen jälkeen. Tästä syystä kannattaa aina rastittaa vaihtoehdot 1 ja 2.
+Määrittele, missä verkoissa yhteys sallitaan: 1., kun kone on liitetty toimialueeseen, 2. yksityisissä verkoissa, kuten työryhmissä kotona tai työpaikalla, tai julkisissa verkoissa. Huomaa, että VMWarea käytettäessä saattaa käydä niin, että toimialueverkko (domain) voi muuttua yksityiseksi verkoksi (private) koneen sammuttamisen jälkeen. Tästä syystä kannattaa aina rastittaa vaihtoehdot 1 ja 2.
+
+Anna säännölle kuvaava nimi ja tarvittaessa kirjoita kuvaus siitä, mitä varten sääntö on luotu.
 
 Paikallisen lähiverkon (192.168.196.x) koneiden liikennöinti sallittiin lisäämällä `pg_hba.conf`-tiedostoon seuraava asetus:
 
 ```shell
 # Allow connections from local network
 host	all		all		192.168.196.0/24	scram-sha-256
+```
+Vanhemmissa versioissa saattaa olla tarpeen myös määritellä palvelin käyttämään kaikkia verkkokortteja. Tämä tehdään `postgresql.conf`-tiedostoon:
+
+```shell
+#------------------------------------------------------------------------------
+# CONNECTIONS AND AUTHENTICATION
+#------------------------------------------------------------------------------
+
+# - Connection Settings -
+
+listen_addresses = '*'		# what IP address(es) to listen on;
+					# comma-separated list of addresses;
+					# defaults to 'localhost'; use '*' for all
+					# (change requires restart)
+port = 5432				# (change requires restart)
+max_connections = 100			# (change requires restart)
+#superuser_reserved_connections = 3	# (change requires restart)
 ```
