@@ -97,7 +97,7 @@ test('Assi Kalma should contain alma, but not Kassi', () => {
     
 });
 ```
-Huomaa kirjoitusasussa käytettävä merkintätapa: puolilainausmerkkien `'` tai lainausmerkkien `"` sijaan käytetään kauttamerkkiä `/`.
+Huomaa kirjoitusasussa käytettävä merkintätapa: puolilainausmerkkien `'` tai lainausmerkkien `"` sijaan käytetään kauttamerkkiä `/`, koska kyseessä _regular expression_, eikä tavanomainen merkkijono.
 
 ### Iteroitavien tietorakenteiden testaaminen
 
