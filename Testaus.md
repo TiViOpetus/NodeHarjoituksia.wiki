@@ -56,7 +56,7 @@ Koodieditoriin voi asentaa **Jest**-laajennuksen. Seuraavassa esimerkissä on k�
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/f2088f1a-cf03-4995-8749-86e8935e3350)
 
 ## Jest-odotusarvot
-Edellisessä esimerkissä käytettiin `toBe`-metodia. Se edellyttää tarkkaa vastaavuutta. Olioiden kohdalla sen käyttäminen ei tuota haluttua tulosta, koska kaksi oliota sijaitsevat eri muisitipaikoissa, vaikka niiden kaikki ominaisuudet olisivatkin samoja. Tästä syystä testaustyökalussa on myös `toEqual`-metodi, joka sopii olioiden vertailuun. Seuraavassa taulukossa ovat tärkeimmät metodit.
+Edellisessä esimerkissä käytettiin `toBe`-metodia. Se edellyttää tarkkaa vastaavuutta. Olioiden kohdalla sen käyttäminen ei tuota haluttua tulosta, koska kaksi oliota sijaitsevat eri muistipaikoissa, vaikka niiden kaikki ominaisuudet olisivatkin samoja. Tästä syystä testaustyökalussa on myös `toEqual`-metodi, joka sopii olioiden vertailuun. Seuraavassa taulukossa ovat tärkeimmät metodit.
 
 | Metodi | Käyttötarkoitus |
 | ---|---|
@@ -67,3 +67,16 @@ Edellisessä esimerkissä käytettiin `toBe`-metodia. Se edellyttää tarkkaa va
 `toContain()` | Selvittää sisältyykö parametrina annettu arvo rakenteelliseen muuttujaan, esim. vektoriin
 `toBeGreaterThan()` | Suurempi kuin (>)
 `toBeGreaterThanOrEqual()` | Suurempi tai yhtä suuri kuin (>=)
+`toBeLessThan()` | Pienempi kuin (<)
+`toBeLessThanOrEqual()` | Pienempi, tai yhtä suuri kuin (<=)
+`toBeNull()` | Onko arvo tyhjä (Null)
+`toBeDefined()` | Onko muuttuja määritelty
+`toBeTruthy()` | Onko arvo tosi (true)
+`toBeFalsy()` | Onko arvo epätosi (false)
+
+> :warnning: Liukulukulaskenta voi aiheuttaa outoja tilanteita. Lähellä nollaa olevien lukujen kanssa on syytä käyttää `toBeCloseTo`-metodia.
+
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/ea58aae4-0db0-48d8-aa50-40f98033d477)
+
+
+> :warning: Javascriptin tyypitys on heikkoa ja se on aina huomioitava. Esimerkiksi `0` on myös `false`.
