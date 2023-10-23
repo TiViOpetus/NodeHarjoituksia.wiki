@@ -29,7 +29,7 @@ const bodyMassIndex = (height, weight) => {
     return bmi;
 };
 
-// Export all functions in this example only one
+// Export all functions (in this example only one)
 module.exports = {bodyMassIndex};
 ```
 Testi kirjoitetetaan erilliseen `functionToTest.test.js`-tiedostoon:
@@ -46,8 +46,7 @@ test('bmi with height 1.7 and weight 70 eq 24', () => {
     expect(functionsToTest.bodyMassIndex(1.7, 70)).toBe(24.221453287197235);
 });
 ```
-
-Testin tulokset näyttävät konsolista katsottuna seuraavilta:
+Testifunktion ensimmäinen argumentti on sanallinen kuvaus siitä, mitä testataan ja mikä pitäisi olla tulos. Toinen argumentti on callback-funktio, jossa varsinainen testaus tapahtuu. Sisällöksi määritellään yksi tai useampia testejä. Esimerkissä odotetaan, että bodyMassIndex-funktio palauttaisi arvokseen luvun 23,2. Jotta pyöritysvirheet eivät aiheuttaisi testin kaatumista, käytössä on funktion kaikki desimaalit. Testin tulokset näyttävät konsolista katsottuna seuraavilta:
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/7c29d2e9-67a7-436d-9de4-9121e4cef8bd)
 
@@ -74,9 +73,16 @@ Edellisessä esimerkissä käytettiin `toBe`-metodia. Se edellyttää tarkkaa va
 `toBeTruthy()` | Onko arvo tosi (true)
 `toBeFalsy()` | Onko arvo epätosi (false)
 
-> :warning: Liukulukulaskenta voi aiheuttaa outoja tilanteita. Lähellä nollaa olevien lukujen kanssa on syytä käyttää `toBeCloseTo`-metodia.
+> :bulb: Jos on tarve tarkistaa, ettei tulos ole odotusarvo, testiin voi lisätä `not`-määreen, esim. `expect(name).not.toBeNull` testirivillä voidaan testata, ettei nimi-muuttujan arvo ole tyhjä
+
+### Liukulukujen odotusarvot
+Eri kirjastot saattavat tuottaa desimaaleiltaan toisistaan poikkeavia tuloksia. Myös taulukkolaskentaohjelmilla luodut testitulokset saattavat poiketa huomattavasti JavaScript-ohjelman laskemista arvoista. Tästä syystä on yleensä järkevää käyttää `toBeCloseTo`-metodia.
+> :warning: Liukulukulaskenta voi aiheuttaa outoja tilanteita jo täysin peruslaskutoimituksia käytettäessä. Lähellä nollaa olevien lukujen kanssa on syytä käyttää `toBeCloseTo`-metodia.
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/ea58aae4-0db0-48d8-aa50-40f98033d477)
 
+> :warning: Javascriptin tyypitys on heikkoa ja se on aina huomioitava. Esimerkiksi `0` ja `Null` ovat myös `false`.
 
-> :warning: Javascriptin tyypitys on heikkoa ja se on aina huomioitava. Esimerkiksi `0` on myös `false`.
+### Merkkijonojen testaaminen
+
+Jos testejä kirjoitetaan runsaasti, voi asentaa **Jest Snippets**-laajennuksen, jolloin testien kirjoittaminen nopeutuu.
