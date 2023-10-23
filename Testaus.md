@@ -109,3 +109,25 @@ test('ListOfTeachers should contain Jussi', () => {
     expect(listOfTeachers).toContain('Jussi');
 });
 ```
+### Olioiden testaaminen
+Vaikka kahden eri olion kaikki ominaisuudet ovat samoja, ne ovat eri olioita ja ne sijaitsevat eri muistipaikoissa. Tästä syystä ei `toBe`-metodia ei käytetä olioita testattaessa.
+
+```javascript
+// Object test
+const studentObject = {
+    firstName: 'Jonne',
+    lastName: 'Janttari',
+    age: 17
+}
+
+const expectedObject = {
+    firstName: 'Jonne',
+    lastName: 'Janttari',
+    age: 17
+}
+
+test('Studen object shoud be expected object', () => {
+    expect(studentObject).toEqual(expectedObject); // Whole object comparison
+    expect(studentObject.age).toBe(expectedObject.age); // Property comparison
+});
+```
