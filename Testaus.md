@@ -131,3 +131,43 @@ test('Student object should be expected object', () => {
     expect(studentObject.age).toBe(expectedObject.age); // Property comparison
 });
 ```
+### Virheilmoitusten testaaminen
+
+Virheilmoituksia voidaan testata seuraavan esimerkin mukaisesti:
+
+```javascript
+// Test error messages
+
+const bmwOwner = (shoeSize) => {
+    
+    // Generate an error from Error class if foot size less than 48
+    if (shoeSize < 48) throw new Error('Bemarit on vain isokenkäisille');
+
+    // If big enough return BMW drivers motto
+    else {
+        return 'Vilkku on valinnainen lisävaruste';
+    }
+}
+
+test('Should return motto or an error if foot too small', () => {
+
+    // Normal behavior
+    expect(bmwOwner(52)).toBe('Vilkku on valinnainen lisävaruste');
+
+    // Error tests have callback in their definition
+    expect(() => {
+        bmwOwner(52)
+    }).not.toThrowError();
+
+    // Throw an error if foot is too small
+    expect(() => {
+        bmwOwner(42)
+    }).toThrowError(); // There is some error thrown
+
+    // Check if a specific error message is thrown when foot is too small
+    expect(() => {
+        bmwOwner(42)
+    }).toThrow('Bemarit on vain isokenkäisille');
+
+});
+```
