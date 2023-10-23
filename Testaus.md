@@ -10,3 +10,32 @@
     "test": "jest"
   },
 ```
+Itse testauskirjasto asennetaan sovelluskehitysvaiheen kirjastoksi komennolla `npm install --save-dev jest`.
+Tämä lisää `package.json`-tiedostoon merkinnän:
+
+```json
+ "devDependencies": {
+    "jest": "^29.7.0"
+  }
+```
+Testejä voidaan kirjoittaa ja ajaa ilman koodieditoriin asennettavaa laajennusta komennolla `npm test`. Itse testi kirjoitetaan omaan tiedostoonsa. Lisäksi on muistettava julkaista testattavat funktiot tai luokat ``module.exports`-komennolla.
+
+```javascript
+ // ESIMERKKI TESTATTAVASTA FUNKTIOSTA
+// ==================================
+
+const bodyMassIndex = (height, weight) => {
+    let bmi = weight / (height * height)
+    return bmi
+}
+
+module.exports = bodyMassIndex
+```
+Testi kirjoitetetaan erilliseen tiedostoon:
+
+
+Testin tulokset näyttävät konsolista katsottuna seuraavilta:
+
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/7c29d2e9-67a7-436d-9de4-9121e4cef8bd)
+
+Koodieditoriin asennetaan 
