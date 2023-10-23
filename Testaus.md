@@ -54,3 +54,16 @@ Testin tulokset näyttävät konsolista katsottuna seuraavilta:
 Koodieditoriin voi asentaa **Jest**-laajennuksen. Seuraavassa esimerkissä on käytetty **Orta**n luomaa laajennusta 
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/f2088f1a-cf03-4995-8749-86e8935e3350)
+
+## Jest-odotusarvot
+Edellisessä esimerkissä käytettiin `toBe`-metodia. Se edellyttää tarkkaa vastaavuutta. Olioiden kohdalla sen käyttäminen ei tuota haluttua tulosta, koska kaksi oliota sijaitsevat eri muisitipaikoissa, vaikka niiden kaikki ominaisuudet olisivatkin samoja. Tästä syystä testaustyökalussa on myös `toEqual`-metodi, joka sopii olioiden vertailuun. Seuraavassa taulukossa ovat tärkeimmät metodit.
+
+| Metodi | Käyttötarkoitus |
+| ---|---|
+`toBe()` | Yksinkertaisten muuttujien arvojen vertailu
+`toEqual()` | Rakenteellisten muuttujien ominaisuuksien tai alkioiden vertailu
+`toBeCloseTo()` | Liukulukujen vertailu, joka jättää pienet pyöristysvirheet huomiotta
+`toMatch()` | Selvittää sisältyykö parametrina annettu merkkijono tutkittavaan merkkijonoon 
+`toContain()` | Selvittää sisältyykö parametrina annettu arvo rakenteelliseen muuttujaan, esim. vektoriin
+`toBeGreaterThan()` | Suurempi kuin (>)
+`toBeGreaterThanOrEqual()` | Suurempi tai yhtä suuri kuin (>=)
