@@ -73,7 +73,7 @@ Edellisessä esimerkissä käytettiin `toBe`-metodia. Se edellyttää tarkkaa va
 `toBeTruthy()` | Onko arvo tosi (true)
 `toBeFalsy()` | Onko arvo epätosi (false)
 
-> :bulb: Jos on tarve tarkistaa, ettei tulos ole odotusarvo, testiin voi lisätä `not`-määreen, esim. `expect(name).not.toBeNull` testirivillä voidaan testata, ettei nimi-muuttujan arvo ole tyhjä
+> :bulb: Jos on tarve tarkistaa, ettei tulos ole odotusarvo, testiin voi lisätä `not`-määreen, esim. `expect(name).not.toBeNull` testirivillä voidaan testata, ettei `name`-muuttujan arvo ole tyhjä.
 
 ### Liukulukujen odotusarvot
 Eri kirjastot saattavat tuottaa desimaaleiltaan toisistaan poikkeavia tuloksia. Myös taulukkolaskentaohjelmilla luodut testitulokset saattavat poiketa huomattavasti JavaScript-ohjelman laskemista arvoista. Tästä syystä on yleensä järkevää käyttää `toBeCloseTo`-metodia.
@@ -84,5 +84,18 @@ Eri kirjastot saattavat tuottaa desimaaleiltaan toisistaan poikkeavia tuloksia. 
 > :warning: Javascriptin tyypitys on heikkoa ja se on aina huomioitava. Esimerkiksi `0` ja `Null` ovat myös `false`.
 
 ### Merkkijonojen testaaminen
+Merkkijonon täsmällinen arvo voidaan testata `toBe`-metodilla. Merkkijon esiintymistä toisessa merkkijonossa testataan `toMatch`-metodin avulla:
+
+```javascript
+// String tests
+const name = 'Assi Kalma'
+test('Assi Kalma should contain alma, but not Kassi', () => {
+    expect(name).toMatch(/alma/); // Contains alma
+    expect(name).not.toMatch(/Kassi/); // But not Kassi
+    
+});
+```
+Huomaa kirjoitusasussa käytettävä merkintätapa: puolilainausmerkkien `'` tai lainausmerkkien `"` sijaan käytetään kauttamerkkiä `/`.
+
 
 Jos testejä kirjoitetaan runsaasti, voi asentaa **Jest Snippets**-laajennuksen, jolloin testien kirjoittaminen nopeutuu.
