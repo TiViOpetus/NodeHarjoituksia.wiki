@@ -18,7 +18,7 @@ Tämä lisää `package.json`-tiedostoon merkinnän:
     "jest": "^29.7.0"
   }
 ```
-Testejä voidaan kirjoittaa ja ajaa ilman koodieditoriin asennettavaa laajennusta komennolla `npm test`. Itse testi kirjoitetaan omaan tiedostoonsa. Lisäksi on muistettava julkaista testattavat funktiot tai luokat ``module.exports`-komennolla.
+Testejä voidaan kirjoittaa ja ajaa ilman koodieditoriin asennettavaa laajennusta komennolla `npm test`. Itse testi kirjoitetaan omaan tiedostoonsa. Lisäksi on muistettava julkaista testattavat funktiot tai luokat `module.exports`-komennolla. Seuraavassa esimerkissä on `functionToTest.js`-tiedoston sisältö:
 
 ```javascript
  // ESIMERKKI TESTATTAVASTA FUNKTIOSTA
@@ -27,14 +27,12 @@ Testejä voidaan kirjoittaa ja ajaa ilman koodieditoriin asennettavaa laajennust
 const bodyMassIndex = (height, weight) => {
     let bmi = weight / (height * height);
     return bmi;
-}
-
-console.log(bodyMassIndex(1.7, 70))
+};
 
 // Export all functions in this example only one
 module.exports = {bodyMassIndex};
 ```
-Testi kirjoitetetaan erilliseen tiedostoon:
+Testi kirjoitetetaan erilliseen `functionToTest.test.js`-tiedostoon:
 
 ```javascript
 // TESTS FOR functionToTest MODULE
@@ -53,4 +51,6 @@ Testin tulokset näyttävät konsolista katsottuna seuraavilta:
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/7c29d2e9-67a7-436d-9de4-9121e4cef8bd)
 
-Koodieditoriin asennetaan 
+Koodieditoriin voi asentaa **Jest**-laajennuksen. Seuraavassa esimerkissä on käytetty **Orta**n luomaa laajennusta 
+
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/f2088f1a-cf03-4995-8749-86e8935e3350)
