@@ -50,9 +50,11 @@ Testifunktion ensimmäinen argumentti on sanallinen kuvaus siitä, mitä testata
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/7c29d2e9-67a7-436d-9de4-9121e4cef8bd)
 
-Koodieditoriin voi asentaa **Jest**-laajennuksen. Seuraavassa esimerkissä on käytetty **Orta**n luomaa laajennusta 
+Koodieditoriin voi asentaa **Jest**-laajennuksen. Seuraavassa esimerkissä on käytetty **Orta**n luomaa laajennusta. 
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/f2088f1a-cf03-4995-8749-86e8935e3350)
+
+Jos testejä kirjoitetaan runsaasti, voi asentaa **Jest Snippets**-laajennuksen, jolloin testien kirjoittaminen nopeutuu.
 
 ## Jest-odotusarvot
 Edellisessä esimerkissä käytettiin `toBe`-metodia. Se edellyttää tarkkaa vastaavuutta. Olioiden kohdalla sen käyttäminen ei tuota haluttua tulosta, koska kaksi oliota sijaitsevat eri muistipaikoissa, vaikka niiden kaikki ominaisuudet olisivatkin samoja. Tästä syystä testaustyökalussa on myös `toEqual`-metodi, joka sopii olioiden vertailuun. Seuraavassa taulukossa ovat tärkeimmät metodit.
@@ -97,5 +99,13 @@ test('Assi Kalma should contain alma, but not Kassi', () => {
 ```
 Huomaa kirjoitusasussa käytettävä merkintätapa: puolilainausmerkkien `'` tai lainausmerkkien `"` sijaan käytetään kauttamerkkiä `/`.
 
+### Iteroitavien tietorakenteiden testaaminen
 
-Jos testejä kirjoitetaan runsaasti, voi asentaa **Jest Snippets**-laajennuksen, jolloin testien kirjoittaminen nopeutuu.
+Vektoreiden (listojen) ja joukkojen jäsenten olemassaoloa voi testata `toContain`-metodin avulla:
+
+```javascript
+const listOfTeachers = ['Tuomas', 'Jussi', 'Mika']
+test('ListOfTeachers should contain Jussi', () => {
+    expect(listOfTeachers).toContain('Jussi');
+});
+```
