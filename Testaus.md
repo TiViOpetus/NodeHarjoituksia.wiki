@@ -74,7 +74,7 @@ Edellisessä esimerkissä käytettiin `toBe`-metodia. Se edellyttää tarkkaa va
 `toBeTruthy()` | Onko arvo tosi (true)
 `toBeFalsy()` | Onko arvo epätosi (false)
 
-> :warnning: Liukulukulaskenta voi aiheuttaa outoja tilanteita. Lähellä nollaa olevien lukujen kanssa on syytä käyttää `toBeCloseTo`-metodia.
+> :warning: Liukulukulaskenta voi aiheuttaa outoja tilanteita. Lähellä nollaa olevien lukujen kanssa on syytä käyttää `toBeCloseTo`-metodia.
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/ea58aae4-0db0-48d8-aa50-40f98033d477)
 
