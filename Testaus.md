@@ -25,11 +25,14 @@ Testejä voidaan kirjoittaa ja ajaa ilman koodieditoriin asennettavaa laajennust
 // ==================================
 
 const bodyMassIndex = (height, weight) => {
-    let bmi = weight / (height * height)
-    return bmi
+    let bmi = weight / (height * height);
+    return bmi;
 }
 
-module.exports = bodyMassIndex
+console.log(bodyMassIndex(1.7, 70))
+
+// Export all functions in this example only one
+module.exports = {bodyMassIndex};
 ```
 Testi kirjoitetetaan erilliseen tiedostoon:
 
