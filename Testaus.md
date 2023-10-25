@@ -63,7 +63,7 @@ Edellisessä esimerkissä käytettiin `toBe`-metodia. Se edellyttää tarkkaa va
 | ---|---|
 `toBe()` | Yksinkertaisten muuttujien arvojen vertailu
 `toEqual()` | Rakenteellisten muuttujien ominaisuuksien tai alkioiden vertailu
-`toBeCloseTo()` | Liukulukujen vertailu, joka jättää pienet pyöristysvirheet huomiotta
+`toBeCloseTo()` | Liukulukujen vertailu, joka jättää pienet pyöristysvirheet huomiotta. Oletus 2 desimaalia. Toiseksi argumentiksi voi antaa desimaalien määrän.
 `toMatch()` | Selvittää sisältyykö parametrina annettu merkkijono tutkittavaan merkkijonoon 
 `toContain()` | Selvittää sisältyykö parametrina annettu arvo rakenteelliseen muuttujaan, esim. vektoriin
 `toBeGreaterThan()` | Suurempi kuin (>)
@@ -80,6 +80,7 @@ Edellisessä esimerkissä käytettiin `toBe`-metodia. Se edellyttää tarkkaa va
 ### Liukulukujen odotusarvot
 Eri kirjastot saattavat tuottaa desimaaleiltaan toisistaan poikkeavia tuloksia. Myös taulukkolaskentaohjelmilla luodut testitulokset saattavat poiketa huomattavasti JavaScript-ohjelman laskemista arvoista. Tästä syystä on yleensä järkevää käyttää `toBeCloseTo`-metodia.
 > :warning: Liukulukulaskenta voi aiheuttaa outoja tilanteita jo täysin peruslaskutoimituksia käytettäessä. Lähellä nollaa olevien lukujen kanssa on syytä käyttää `toBeCloseTo`-metodia.
+Jos halutaan vertailu tietyllä tarkkuudella, annetaan desimaalien määrä. Esim. `.toBeCloseTo(3.521, 3)`
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/ea58aae4-0db0-48d8-aa50-40f98033d477)
 
