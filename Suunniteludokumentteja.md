@@ -8,7 +8,7 @@ Kotisivun `index.handlebars` dynaaminen data tuotetaan alla olevan kaavion mukai
 
 ![Index-app-db](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/95ee078d-cb41-4bc6-a355-d5abf2933c24)
 
-Kotisivun renderöintiin tarvittavan datan hakemisessa tarvittava SQL-lause on määritelty tiedostossa `getPriceData.js`
+Kotisivun renderöintiin tarvittavan datan hakemisessa tarvittava SQL-lause on määritelty tiedostossa `getHomePageData.js`
 
 Kotisivun dynaaminen data renderöidään `app.js`-tiedostossa seuraavasti:
 
