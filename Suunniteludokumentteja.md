@@ -3,6 +3,9 @@
 Eri sivujen dynaaminen data luodaan `app.js`-tiedoston reitityslohkoissa. Tietojen hakemiseen on luotu erilliset moduulit, jotta työt voidaan jakaa useamman sovelluskehittäjän kesken siten, että kukin koodaa omaa tiedostoaan. Tällöin vältytään yhdistämisvirheiltä (merge conflict). Seuraavissa kaavioissa on kuvattu, mitä tiedostoja, Handlebars-paikkamerkkejä ja näkymiä tai tauluja tietojen tuottamiseen tarvitaan.
 
 ## Kotisivu 
+Kotisivulla näkyy sähkön senhetkinen tuntihinta ja myöhemmin myös tiedot lämpötilasta ja tuulesta. Sivun alareunassa on selaimessa suoritettavalla koodilla toimiva kello ja kalenteri.
+
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/1b20b506-93df-40e7-ac3b-10c26a8fd27c)
 
 Kotisivun `index.handlebars` dynaaminen data tuotetaan alla olevan kaavion mukaisesti:
 
