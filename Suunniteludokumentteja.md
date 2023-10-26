@@ -33,3 +33,9 @@ app.get('/', (req, res) => {
     })
 
 ```
+## Sähkön hinta tunneittain -sivu
+Tämän sivun data saadaan samasta lähteestä ja lähes samalla funktiolla, kuin kotisivunkin data:
+
+![hourly-app-db](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/e42828e8-9828-4856-8231-1485022641d4)
+
+Kyselyn tulosjoukosta luetaan kuitenkin kaikki rivit ja renderöidään ne html-taulukoksi.
