@@ -1,5 +1,11 @@
 # Sivujen dynaaminen data
 
+Eri sivujen dynaaminen data luodaan `app.js`-tiedoston reitityslohkoissa. Tietojen hakemiseen on luotu erilliset moduulit, jotta työt voidaan jakaa useamman sovelluskehittäjän kesken siten, että kukin koodaa omaa tiedostoaan. Tällöin vältytään yhdistämisvirheiltä (merge conflict). Seuraavissa kaavioissa on kuvattu, mitä tiedostoja, Handlebars-paikkamerkkejä ja näkymiä tai tauluja tietojen tuottamiseen tarvitaan.
+
+## Kotisivu 
+
+Kotisivun `index.handlebars` dynaaminen data tuotetaan alla olevan kaavion mukaisesti:
+
 ![Index-app-db](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/95ee078d-cb41-4bc6-a355-d5abf2933c24)
 
 Kotisivun renderöintiin tarvittavan datan hakemisessa tarvittava SQL-lause on määritelty tiedostossa `getPriceData.js`
