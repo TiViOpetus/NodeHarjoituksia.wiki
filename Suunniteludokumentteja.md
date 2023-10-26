@@ -35,6 +35,10 @@ app.get('/', (req, res) => {
 ```
 ## Sähkön hinta tunneittain -sivu
 
+Sivulla on taulukko, jossa näkyvä seuraavien tuntien sähkön hinnat:
+
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/20cdd741-8dfd-4948-a2ed-0ee8f732faf9)
+
 ![hourly-app-db](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/02ff9d4d-2309-417e-8dd4-973313fb2920)
 
 
@@ -55,6 +59,9 @@ app.get('/hourly', (req, res) => {
     
 });
 ```
+
+
+
 
 
 
