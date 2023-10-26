@@ -9,7 +9,8 @@ Kotisivulla näkyy sähkön senhetkinen tuntihinta ja myöhemmin myös tiedot l�
 
 Kotisivun `index.handlebars` dynaaminen data tuotetaan alla olevan kaavion mukaisesti:
 
-![Index-app-db](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/95ee078d-cb41-4bc6-a355-d5abf2933c24)
+![Index-app-db](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/24fb51f9-d6e7-43aa-af75-dff451315e2f)
+
 
 Kotisivun renderöintiin tarvittavan datan hakemisessa tarvittava SQL-lause on määritelty tiedostossa `getHomePageData.js`
 
@@ -42,8 +43,7 @@ Sivulla on taulukko, jossa näkyvä seuraavien tuntien sähkön hinnat:
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/20cdd741-8dfd-4948-a2ed-0ee8f732faf9)
 
-![hourly-app-db](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/02ff9d4d-2309-417e-8dd4-973313fb2920)
-
+![hourly-app-db](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/2bf702c8-dac2-4d0f-8a96-970fac4e0419)
 
 Tämän sivun data saadaan näkymästä `hourly_page`. Näkymän kaikki rivit luetaan moduulin `getHourlyPageData.js` funktiolla `getCurrentPriceTable`. Tulokset renderöidään sivulle `app.js`-tiedoston reititysfuntkiolla `app.get(/hourly)` seuraavasti:
 
