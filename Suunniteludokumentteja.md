@@ -34,6 +34,10 @@ app.get('/', (req, res) => {
 
 ```
 ## Sähkön hinta tunneittain -sivu
+
+![hourly-app-db](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/02ff9d4d-2309-417e-8dd4-973313fb2920)
+
+
 Tämän sivun data saadaan näkymästä `hourly_page`. Näkymän kaikki rivit luetaan moduulin `getHourlyPageData.js` funktiolla `getCurrentPriceTable`. Tulokset renderöidään sivulle `app.js`-tiedoston reititysfuntkiolla `app.get(/hourly)` seuraavasti:
 
 ```javascript
