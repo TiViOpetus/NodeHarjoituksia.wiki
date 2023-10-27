@@ -57,7 +57,6 @@ app.get('/hourly', (req, res) => {
         let hourlyPageData = {
             'tableData': tableData
         };
-        console.log(hourlyPageData)
         res.render('hourly', hourlyPageData)
     })
     
