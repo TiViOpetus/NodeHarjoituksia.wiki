@@ -63,9 +63,48 @@ app.get('/hourly', (req, res) => {
     
 });
 ```
+## Grafiikkasivu
 
+Sivulla on pylväskaavio, joka näyttää kuluvasta hetkestä eteenpäin tiedossa olevat sähkön hinnat. Data saadaan seuraavan kaavion mukaisesti:
 
+![graph-app-db drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/262780f9-76df-44b8-8a2d-9afd6ebd88ee)
 
+Reitityskoodi tiedostossa `app.js`näyttää seuraavalta:
+
+```javascript
+// Route to hourly chart page graph.handlebars
+app.get('/graph', (req, res) => {
+    cpriceChart.getCurrentPriceChartData().then((resultset) => {
+        let xyData = resultset.rows
+
+        // Create empty arrays for x-axis and y-axis data
+        let xData = []
+        let yData = []
+
+        // Add values to those arrays in a loop
+        for (i in xyData) {
+            let xvalueStr = xyData[i]['hour'];
+
+            // Time valuest must be converted to numbers for the chart to render
+            let xvalue = Number(xvalueStr)
+            xData.push(xvalue)
+
+            // Price values are numbers so no need to convert
+            let yvalue = xyData[i]['price'];
+            yData.push(yvalue)
+        }
+        // Data will be presented in a bar chart. Data will be sent as JSON array
+        xData = JSON.stringify(xData)
+        yData = JSON.stringify(yData)
+
+        // X-axis values are called hours and y-axis values prices in the handlebars file
+        let chartPageData = { 'hours': xData, 'prices': yData };
+
+        // Render and send dynamic data to the page 
+        res.render('graph', chartPageData)
+    });
+
+```
 
 
 
