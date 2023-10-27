@@ -13,6 +13,7 @@ Kotisivun `index.handlebars` dynaaminen data tuotetaan alla olevan kaavion mukai
 
 
 Kotisivun renderöintiin tarvittavan datan hakemisessa tarvittava SQL-lause on määritelty tiedostossa `getHomePageData.js`
+Kyselyn SQL-lause on `'SELECT price FROM public.current_prices'`.
 
 Kotisivun dynaaminen data renderöidään `app.js`-tiedostossa seuraavasti:
 
