@@ -65,9 +65,13 @@ app.get('/hourly', (req, res) => {
 ```
 ## Grafiikkasivu
 
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/ed2bce0a-3f4b-43a8-8364-fa36c2c2b507)
+
 Sivulla on pylväskaavio, joka näyttää kuluvasta hetkestä eteenpäin tiedossa olevat sähkön hinnat. Data saadaan seuraavan kaavion mukaisesti:
 
 ![graph-app-db drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/262780f9-76df-44b8-8a2d-9afd6ebd88ee)
+
+Tiedot saadaan näkymästä `hourly_page` kyselyllä `SELECT hour, price FROM public.hourly_page`. Kysely suoritetaan tiedoston `getBarChartData.js` koodin avulla. Koodi on tuotu `app.js`-tiedostoon vakioksi `cpriceChart`. Varsinainen funktio on `getCurrentPriceChartData`.
 
 Reitityskoodi tiedostossa `app.js`näyttää seuraavalta:
 
