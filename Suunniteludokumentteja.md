@@ -52,7 +52,7 @@ Handlebars-tiedoston dynaaminen data on määritelty seuraavasti:
 
 ## Sähkön hinta tunneittain -sivu
 
-Sivulla on taulukko, jossa näkyvä seuraavien tuntien sähkön hinnat:
+Sivulla on taulukko, jossa näkyvät seuraavien tuntien sähkön hinnat:
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/20cdd741-8dfd-4948-a2ed-0ee8f732faf9)
 
