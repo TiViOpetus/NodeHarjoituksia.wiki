@@ -38,6 +38,18 @@ app.get('/', (req, res) => {
     })
 
 ```
+
+Handlebars-tiedoston dynaaminen data on määritelty seuraavasti:
+
+```handlebars
+{{!-- Data rendered from app.js routes section --}}
+<p>Tämä on testiaikainen kotisivu, jossa sähkön nykyinen tuntihinta tulee tietokannan näkymästä.</p>
+<h1>Sähkö on nyt kallista</h1>
+<h1 class="expensive">{{price}} snt/kWh</h1>
+<h2>Tuuli {{wind}} m/s</h2>
+<h2>Lämpötila {{temperature}}</h2>
+```
+
 ## Sähkön hinta tunneittain -sivu
 
 Sivulla on taulukko, jossa näkyvä seuraavien tuntien sähkön hinnat:
@@ -62,6 +74,22 @@ app.get('/hourly', (req, res) => {
     
 });
 ```
+Handlebars-tiedoston dynaaminen data on määritelty seuraavasti:
+
+```handlebars
+<!-- Loop every item in tabledata list, tableData is the key for the list-->
+    {{#each tableData}}
+
+    <!-- Create a row and put values into columns according to keys hour and price-->
+    <tr>
+        <td>{{day}}</td>
+        <td>{{hour}}</td>
+        <td>{{price}}</td>
+    </tr>
+    {{!-- Loop must end with {{/each tag}}, btw this is a handlebars comment --}}
+    {{/each}}
+```
+
 ## Grafiikkasivu
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/ed2bce0a-3f4b-43a8-8364-fa36c2c2b507)
@@ -108,7 +136,13 @@ app.get('/graph', (req, res) => {
     });
 
 ```
-
+Grafiikkasivun dynaamiset tiedot saadaan JavaScript koodiin upotetun handlebars-paikkamerkin avulla:
+```handlebars
+<script>
+  const placeholder = document.getElementById('chartJSv4');
+  const renderedHourArray = {{hours}};
+  const renderedPriceArray = {{prices}};
+```
 
 
 
