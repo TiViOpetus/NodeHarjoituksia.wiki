@@ -73,9 +73,28 @@ Kyselydokumentti näyttää seuraavalta:
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/7bf0d0a8-408e-45a3-b0a0-687f073717a3)
 
-Ilmatieteenlaitoksen ohjesivujen tekijät eivät ole vaivautuneet kertomaan käytettäviä tulosjoukkoa rajaavia parametreja, vaan kehottavat selvittämään parametrit hakemalla kaikki tiedot. Kaikissa kyselyissä ei kuitenkaan anneta parametrien nimiä, ainoastaan arvot. Seuraavassa taulukossa on meitä kiinnostavien parametrien nimet:
+Ilmatieteenlaitoksen ohjesivujen tekijät eivät ole vaivautuneet kertomaan käytettäviä tulosjoukkoa rajaavia parametreja, vaan kehottavat selvittämään parametrit hakemalla kaikki tiedot. Kaikissa kyselyissä ei kuitenkaan anneta parametrien nimiä, ainoastaan arvot. Toki käytettyjen parametrien nimet saa selville `describeStoredQueries`-kyselyn palauttamasta laajasta XML-tiedostosta. Asiakaslähtöisessä dokumentaatiossa nämä parametrit olisi voitu kuvat a esim. taulukkomuodossa.Seuraavassa taulukossa on meitä kiinnostavien parametrien nimet:
 
 | Parametri | Käyttötarkoitus |
 |---|---|
-`temperature` | lämpötila mittaushetkellä
-`windspeedms` | tuulen nopeus mittaushetkellä m/s
+`Temperature` | lämpötila mittaushetkellä
+`WindSpeedMS` | tuulen nopeus mittaushetkellä m/s
+`WindDirection` | Tuulen suunta asteina
+
+Seuraavassa katkelmassa on osa `describeStoredQueries`-kyselyn tuottamasta parametrilistasta:
+
+```xml
+<Parameter name="parameters" type="NameList">
+     <Title>Parameters to return</Title>
+            <Abstract>
+                Comma separated list of meteorological parameters to return.
+		In addition to default parameters, there is &apos;RadiationDiffuseAccumulation&apos;
+		parameter that is not distributed in grib2 format.
+		Default: GeopHeight,Temperature,Pressure,Humidity,WindUMS,WindVMS,MaximumWind,
+		WindGust,DewPoint,TotalCloudCover,LowCloudCover,MediumCloudCover,HighCloudCover,
+		Precipitation1h,PrecipitationAmount,RadiationGlobalAccumulation,RadiationLWAccumulation,
+		RadiationNetSurfaceLWAccumulation,RadiationNetSurfaceSWAccumulation,LandSeaMask,
+		WindSpeedMS,WindDirection,Cape
+           </Abstract>
+```
+
