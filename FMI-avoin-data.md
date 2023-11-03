@@ -1,0 +1,35 @@
+# WFS-pohjaisen datan käyttö
+Ilmatieteen laitos on luonut oman järjestelmänsä pääasiassa paikkatietosovelluksia ajatellen. Säätiedot ovat luonteeltaan paikallisia jolloin EU:n Inspire ohjelman mukaisesti data palautetaan ensi sijaisesti avoimien paikkatietostandardien mukaisessa muodossa. Valitettavasti useimmat työkalut, jotka on tehty hyödyntämään Ilmatieteen laitoksen aineistoja, eivät enää toimi odotetulla tavalla. Siksi joudumme rakentamaan oman työkalun datan hakemiseen. WFS-palvelu voi palauttaa dataa useammassa eri formaatissa. Ilmatieteen laitos on päätynyt käyttämään XML-pohjaista **GML**-rakennetta (Geography Markup Language). 
+
+## Extensible Markup Language XML
+XML on rakenteellisen tiedon ja rakenteellisten dokumenttien käsittelyyn suunniteltu kuvauskieli. Hyper Text Markup Language, HTML on XML:n erityssovellus web-sivujen rakenteiden kuvaamiseen. HTML ei ole täysin puhdas XML-ratkaisu, mutta XHTML-mahdollistaa sivujen tuottamisen puhtaasti XML-sääntöjen mukaisesti.
+
+Seuraavassa esimerkissä on XML-muotoista dataa:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="smarthome.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
+
+<pageData>
+    <entry>
+        <timeStamp>2023-11-03T13:00:00Z</timeStamp>
+        <price>2.07</price>
+        <temperature>-1.2</temperature>
+        <windSpeed>4.8</windSpeed>
+    </entry>
+    <entry>
+        <timeStamp>2023-11-03T14:00:00Z</timeStamp>
+        <price>2.20</price>
+        <temperature>-1.0</temperature>
+        <windSpeed>5.5</windSpeed>
+    </entry>
+    <entry>
+        <timeStamp>2023-11-03T15:00:00Z</timeStamp>
+        <price>1.83</price>
+        <temperature>-0.3</temperature>
+        <windSpeed>7.1</windSpeed>
+    </entry>
+</pageData>
+```
+Tiedoston tagit muodostava sisäkkäisiä elementtejä. Tiedostossa on taulun tai näkymän data: `pageData` on koko taulun sisältö. Yksittäinen rivi on `entry`-elementissä, jonka sisällä ovat sarakkeiden tiedot omina elementteinään.
+
+
