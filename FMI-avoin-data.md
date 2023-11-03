@@ -68,3 +68,46 @@ Ilmatieteen laitoksella on joukko valmiita kyselyitä, joiden avulla WFS-palveli
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/2d8a0fc3-c0e3-4365-8f90-861aedfbeeab)
 
 Postman-sovelluksella on luotu kysely muokkaamalla latauspalvelun pikaohjeen API-kutsua. 1. Varsinainen FWS-latauskomento. 2. Valmiiksi tallennetun kyselyn id. 3. Itsemääritellyt lisäparametrit. 4. Havainnon paikkatiedot ja Unix-aikaleima. 5. lämpötilahavainnot. 6. Kyselyn asetusten dokumentointi.
+
+Dokumentoituna kysely näyttää seuraavalta:
+
+Documentation
+https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::observations::weather::hourly::multipointcoverage&place=turku&parameters=temperature
+Hakee säähavaintojen tuntiarvot 24 tunnin ajalta Turun Artukaisten havaintoasemalta
+
+﻿
+```
+Query Params
+service
+WFS
+
+Web Feature Service
+
+version
+2.0.0
+
+FMI is using version 2.0
+
+request
+getFeature
+
+Command to request data see [https://www.ilmatieteenlaitos.fi/latauspalvelun-pikaohje](https://desktop.postman.com/?desktopVersion=10.17.4&webVersion=10.17.4-ui-230825-0719&userId=3751488&teamId=0)
+
+storedquery_id
+fmi::observations::weather::hourly::multipointcoverage
+
+Pre configured query see table at [https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt](https://desktop.postman.com/?desktopVersion=10.17.4&webVersion=10.17.4-ui-230825-0719&userId=3751488&teamId=0)
+
+place
+turku
+
+Mandatory place parameter name of the place, can also be bounding box, fmisid or geoid
+
+parameters
+temperature
+
+Value of interest
+```
+Online
+
+
