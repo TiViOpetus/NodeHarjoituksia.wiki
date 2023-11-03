@@ -65,4 +65,6 @@ Hyvin rakennetussa sovelluksessa elementtien rakenne ja käytetyt tietotyypit il
 ## WFS-kyselyiden parametrit
 Ilmatieteen laitoksella on joukko valmiita kyselyitä, joiden avulla WFS-palvelimelta saadaan haluttuja tietoja. Dokumentaatio on osin vanhentunutta ja oikean tiedon hakeminen laitoksen internet sivuilta saattaa olla haastavaa. [https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt](https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt) -linkistä saa kuitenkin ajantasaisen listan kyselyistä ja niiden parametreista. Seuraavassa kuvassa on luotu kysely, joka antaa Turun Artukaisissa sijaitsevan sääaseman viimeisten 48 tunnin lämpötilatiedot.
 
-![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/536a430f-799a-4d73-80b4-2708fbcecf27)
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/2d8a0fc3-c0e3-4365-8f90-861aedfbeeab)
+
+Postman-sovelluksella on luotu kysely muokkaamalla latauspalvelun pikaohjeen API-kutsua. 1. Varsinainen FWS-latauskomento. 2. Valmiiksi tallennetun kyselyn id. 3. Itsemääritellyt lisäparametrit. 4. Havainnon paikkatiedot ja Unix-aikaleima. 5. lämpötilahavainnot. 6. Kyselyn asetusten dokumentointi.
