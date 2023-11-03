@@ -73,3 +73,9 @@ Kyselydokumentti näyttää seuraavalta:
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/7bf0d0a8-408e-45a3-b0a0-687f073717a3)
 
+Ilmatieteenlaitoksen ohjesivujen tekijät eivät ole vaivautuneet kertomaan käytettäviä tulosjoukkoa rajaavia parametreja, vaan kehottavat selvittämään parametrit hakemalla kaikki tiedot. Kaikissa kyselyissä ei kuitenkaan anneta parametrien nimiä, ainoastaan arvot. Seuraavassa taulukossa on meitä kiinnostavien parametrien nimet:
+
+| Parametri | Käyttötarkoitus |
+|---|---|
+`temperature` | lämpötila mittaushetkellä
+`windspeedms` | tuulen nopeus mittaushetkellä m/s
