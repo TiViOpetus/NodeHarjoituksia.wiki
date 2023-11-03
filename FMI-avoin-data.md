@@ -32,4 +32,29 @@ Seuraavassa esimerkissä on XML-muotoista dataa:
 ```
 Tiedoston tagit muodostava sisäkkäisiä elementtejä. Tiedostossa on taulun tai näkymän data: `pageData` on koko taulun sisältö. Yksittäinen rivi on `entry`-elementissä, jonka sisällä ovat sarakkeiden tiedot omina elementteinään.
 
+Hyvin rakennetussa sovelluksessa elementtien rakenne ja käytetyt tietotyypit ilmenevät skeematiedostosta. Edellisen tiedoston alussa on viittaus tiedostoon `smarthome.xsd`, jonka määritykset ovat seuraavat:
 
+```xsd
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- Define a root element that contains several entries-->
+    <xs:element name="pageData">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="entry"></xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Define the structure and datatypes for entries-->
+    <xs:element name="entry">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="timeStamp" type="xs:string"></xs:element>
+                <xs:element name="price" type="xs:decimal"></xs:element>
+                <xs:element name="temperature" type="xs:decimal"></xs:element>
+                <xs:element name="windSpeed" type="xs:decimal"></xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
+```
