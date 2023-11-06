@@ -203,7 +203,7 @@ Kyselyn `xpath_table`-funktio saa parametreikseen avainkentän, xml-kentän ja t
 
 Yksittäisiä tietoja voidaan myös kysellä esim. seuraavasti:
 
-``pgsql
+```pgsql
 SELECT xpath_number(measurement_data::text,'/entry/price') AS tuntihinta
 FROM weather
 ```
@@ -211,6 +211,7 @@ FROM weather
 Huomaa kyselyssä käytetty tietotyyppimääritys. Funktio ei osaa tulkita XML-tiedoston sisältöä oikealla tavalla, joten sille on kerrottu erikseen, että `measurement_data`-sarakkeen tiedot ovat tekstimuotoista dataa. 
 
 Vastaavasti on olemassa suorat muunnosfunktiot merkkijonoksi `xpath_string` ja totuusarvoksi `xpath_bool`.
+
 ## WFS-kyselyiden parametrit
 Ilmatieteen laitoksella on joukko valmiita kyselyitä, joiden avulla WFS-palvelimelta saadaan haluttuja tietoja. Dokumentaatio on osin vanhentunutta ja oikean tiedon hakeminen laitoksen internet sivuilta saattaa olla haastavaa. [https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt](https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt) -linkistä saa kuitenkin ajantasaisen listan kyselyistä ja niiden parametreista. Seuraavassa kuvassa on luotu kysely, joka antaa Turun Artukaisissa sijaitsevan sääaseman viimeisten 48 tunnin lämpötilatiedot.
 
