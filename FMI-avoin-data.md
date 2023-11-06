@@ -68,6 +68,82 @@ Skeematiedostossa on määritelty elementtien nimet ja `yksinkertaiset tietotyyp
 
 > :bulb: Edellisessä esimerkissä käytettiin pelkästään elementtien arvoja. Elementillä voi olla myös attribuutteja `<entry place="turku">` Ne eivät kuitenkaan tue rakenteellista tietoa, joten useimmissa tapauksissa on järkevintä käyttää arvoja.
 
+### XML-datan muuntaminen JSON-muotoon
+XML-muoto ei useinkaan ole sopiva datan joustavaan käsittelyyn ja usein tehdään muunnos johonkin helpommin hyödynnettävään muotoon. Muunnos voidaan tehdä joko tietokannassa tai sovelluksessa. Seuraavassa esimerkissä sovellus muuntaa tiedot JavaScript-objekteista koostuvaksi vektoriksi:
+
+```javascript
+// EXAMPLE HOW TO CONVERT XML TO JSON USING CAMARO LIBRARY
+// IT HAS BEEN CHOSEN AS AN EXAMPLE DUE TO ITS SPEED
+// =======================================================
+
+// LIBRARIES AND MODULES TO IMPORT
+// -------------------------------
+
+// Camaro offers functions for transofming and beautifying XML
+const { transform, prettyPrint } = require('camaro');
+
+// Example data stored directly to a variable
+const xmlData = `
+<pageData>
+<entry>
+    <timeStamp>2023-11-03T13:00:00Z</timeStamp>
+    <price>2.07</price>
+    <temperature>-1.2</temperature>
+    <windSpeed>4.8</windSpeed>
+</entry>
+<entry>
+    <timeStamp>2023-11-03T14:00:00Z</timeStamp>
+    <price>2.20</price>
+    <temperature>-1.0</temperature>
+    <windSpeed>5.5</windSpeed>
+</entry>
+<entry>
+    <timeStamp>2023-11-03T15:00:00Z</timeStamp>
+    <price>1.83</price>
+    <temperature>-0.3</temperature>
+    <windSpeed>7.1</windSpeed>
+</entry>
+</pageData>
+`
+// Template is a set of conversion instructions 
+const template = ['pageData/entry',
+{
+    time: 'timeStamp',
+    price: 'number(price)',
+    temperature: 'number(temperature)',
+    windSpeed: 'number(windSpeed)'
+}];
+
+(async function () {
+    const result = await transform(xmlData, template);
+    console.log(result)
+})()
+```
+Tulosjoukko näyttää seuraavalta:
+
+```javascript
+[
+  {
+    time: '2023-11-03T13:00:00Z',
+    price: 2.07,
+    temperature: -1.2,
+    windSpeed: 4.8
+  },
+  {
+    time: '2023-11-03T14:00:00Z',
+    price: 2.2,
+    temperature: -1,
+    windSpeed: 5.5
+  },
+  {
+    time: '2023-11-03T15:00:00Z',
+    price: 1.83,
+    temperature: -0.3,
+    windSpeed: 7.1
+  }
+]
+```
+
 ## WFS-kyselyiden parametrit
 Ilmatieteen laitoksella on joukko valmiita kyselyitä, joiden avulla WFS-palvelimelta saadaan haluttuja tietoja. Dokumentaatio on osin vanhentunutta ja oikean tiedon hakeminen laitoksen internet sivuilta saattaa olla haastavaa. [https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt](https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt) -linkistä saa kuitenkin ajantasaisen listan kyselyistä ja niiden parametreista. Seuraavassa kuvassa on luotu kysely, joka antaa Turun Artukaisissa sijaitsevan sääaseman viimeisten 48 tunnin lämpötilatiedot.
 
