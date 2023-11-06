@@ -68,7 +68,10 @@ Skeematiedostossa on määritelty elementtien nimet ja `yksinkertaiset tietotyyp
 
 > :bulb: Edellisessä esimerkissä käytettiin pelkästään elementtien arvoja. Elementillä voi olla myös attribuutteja `<entry place="turku">` Ne eivät kuitenkaan tue rakenteellista tietoa, joten useimmissa tapauksissa on järkevintä käyttää arvoja.
 
-### XML-datan muuntaminen JSON-muotoon
+JavaScript-objektit voidaan tarvittaessa muuttaa JSON-muotoon `JSON.stringify()`-metodin avulla.
+
+### XML-datan muuntaminen JSON-muotoon JavaScript-koodissa
+
 XML-muoto ei useinkaan ole sopiva datan joustavaan käsittelyyn ja usein tehdään muunnos johonkin helpommin hyödynnettävään muotoon. Muunnos voidaan tehdä joko tietokannassa tai sovelluksessa. Seuraavassa esimerkissä sovellus muuntaa tiedot JavaScript-objekteista koostuvaksi vektoriksi:
 
 ```javascript
@@ -146,6 +149,23 @@ Tulosjoukko näyttää seuraavalta:
 Tuloksista on tämän jälkeen helppo lähteä hakemaan haluttuja arvoja, esim. seuraavalla tavalla: `console.log('Temperature on 3rd entry is', result[2].temperature)`
 
 > :bulb: Attribuutteja voi käyttää osana template määritystä. `@`-merkillä viitataan attribuuttiin. Esim. `place: @place`, jolloin objektin `place`-ominaisuudeksi tulee `place`-attribuutin arvo.
+
+### XML-datan käsittely PostgreSQL-tietokannassa
+XML-dataa voidaan käsitellä myös tietokannassa SQL-komentojen avulla. Perinteiset XPath-komennot on poistettu vanhentuneina ja SQL-standardiin kuulumattomina. Ne toimivat kuitenkin edelleen ja niihin tottuneet voivat käyttää niitä edelleen. Niiden tilalle on luotu uusia funktioita, joita esitellään lyhyesti seuraavassa. Esimerkissä on luotu taulu `weather`, joka sisältää  seuraava dataa:
+
+| measurement_id | measurement_data
+|---|---|
+1 | <entry><price>0.5</price><temperature>10.2</temperature></entry>
+2 | <entry><price>0.7</price><temperature>8.5</temperature></entry>
+```
+SELECT * FROM
+  xpath_table('measurement_id','measurement_data','weather',
+              '/entry/price|/entry/temperature',
+              'true')
+  AS t(id int, price float, temperature float)
+```
+
+
 
 ## WFS-kyselyiden parametrit
 Ilmatieteen laitoksella on joukko valmiita kyselyitä, joiden avulla WFS-palvelimelta saadaan haluttuja tietoja. Dokumentaatio on osin vanhentunutta ja oikean tiedon hakeminen laitoksen internet sivuilta saattaa olla haastavaa. [https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt](https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt) -linkistä saa kuitenkin ajantasaisen listan kyselyistä ja niiden parametreista. Seuraavassa kuvassa on luotu kysely, joka antaa Turun Artukaisissa sijaitsevan sääaseman viimeisten 48 tunnin lämpötilatiedot.
