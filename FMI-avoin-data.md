@@ -72,7 +72,7 @@ Skeematiedostossa on määritelty elementtien nimet ja `yksinkertaiset tietotyyp
 XML-muoto ei useinkaan ole sopiva datan joustavaan käsittelyyn ja usein tehdään muunnos johonkin helpommin hyödynnettävään muotoon. Muunnos voidaan tehdä joko tietokannassa tai sovelluksessa. Seuraavassa esimerkissä sovellus muuntaa tiedot JavaScript-objekteista koostuvaksi vektoriksi:
 
 ```javascript
-// EXAMPLE HOW TO CONVERT XML TO JSON USING CAMARO LIBRARY
+// EXAMPLE HOW TO CONVERT XML TO JS OBJECTS USING CAMARO LIBRARY
 // IT HAS BEEN CHOSEN AS AN EXAMPLE DUE TO ITS SPEED
 // =======================================================
 
