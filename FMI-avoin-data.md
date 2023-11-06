@@ -148,6 +148,22 @@ Tulosjoukko näyttää seuraavalta:
 ```
 Tuloksista on tämän jälkeen helppo lähteä hakemaan haluttuja arvoja, esim. seuraavalla tavalla: `console.log('Temperature on 3rd entry is', result[2].temperature)`
 
+Async-Await-rakennetta käyttävien funktioiden kirjoittaminen vaatii tarkkuutta. Edellisen esimerkin funktio määriteltiin anonyymisti ja sitä kutsuttiin samssa koodissa. Koodin olisi voinut kirjoittaa myös seuraavasti:
+
+```javascipt
+// Define an asyncroneous function for creating JS-objects from xml data
+// Uses xml string and template as arguments, returns an array of JS-objects
+const xml2objectArray = async (xmlData, template) => {
+    const result = await transform(xmlData, template);
+    return result
+}
+
+// Call the function, get results and then log then to the console
+xml2objectArray(xmlData, template).then(result => {
+    console.log(result)
+})
+```
+
 > :bulb: Attribuutteja voi käyttää osana template määritystä. `@`-merkillä viitataan attribuuttiin. Esim. `place: @place`, jolloin objektin `place`-ominaisuudeksi tulee `place`-attribuutin arvo.
 
 ### XML-datan käsittely PostgreSQL-tietokannassa
