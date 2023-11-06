@@ -247,4 +247,8 @@ Seuraavassa katkelmassa on osa `describeStoredQueries`-kyselyn tuottamasta param
 		WindSpeedMS,WindDirection,Cape
            </Abstract>
 ```
+Sääasema kartalle sijoitettuna: 
 
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/9632aebd-67a6-44cc-b3ee-9e3f83478be1)
+
+Maantieteelliset koordinaatit saa näkyviin lisäämällä tason attribuuttitauluun lasketut kentät `$x` ja `$y`, jotka löytyvät `Geometry`-ryhmästä.
