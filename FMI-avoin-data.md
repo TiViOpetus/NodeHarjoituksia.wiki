@@ -155,8 +155,8 @@ XML-dataa voidaan käsitellä myös tietokannassa SQL-komentojen avulla. Perinte
 
 | measurement_id | measurement_data
 |---|---|
-1 | <entry><price>0.5</price><temperature>10.2</temperature></entry>
-2 | <entry><price>0.7</price><temperature>8.5</temperature></entry>
+1 | `<entry><price>0.5</price><temperature>10.2</temperature></entry>`
+2 | `<entry><price>0.7</price><temperature>8.5</temperature></entry>`
 ```
 SELECT * FROM
   xpath_table('measurement_id','measurement_data','weather',
