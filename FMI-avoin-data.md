@@ -172,8 +172,8 @@ Kyselyn `xpath_table`-funktio saa parametreikseen avainkentän, xml-kentän ja t
 
 | id | price | temperature |
 |---|---|---|
-1	0.5	10.2
-2	0.7	8.5
+1 | 0.5 | 10.2
+2 | 0.7 | 8.5
 
 Yksittäisiä tietoja voidaan myös kysellä esim. seuraavasti:
 
