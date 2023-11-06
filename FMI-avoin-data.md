@@ -2,9 +2,11 @@
 Ilmatieteen laitos on luonut oman järjestelmänsä pääasiassa paikkatietosovelluksia ajatellen. Säätiedot ovat luonteeltaan paikallisia jolloin EU:n Inspire ohjelman mukaisesti data palautetaan ensi sijaisesti avoimien paikkatietostandardien mukaisessa muodossa. Valitettavasti useimmat työkalut, jotka on tehty hyödyntämään Ilmatieteen laitoksen aineistoja, eivät enää toimi odotetulla tavalla. Siksi joudumme rakentamaan oman työkalun datan hakemiseen. WFS-palvelu voi palauttaa dataa useammassa eri formaatissa. Ilmatieteen laitos on päätynyt käyttämään XML-pohjaista **GML**-rakennetta (Geography Markup Language). 
 
 ## Extensible Markup Language XML
-XML on rakenteellisen tiedon ja rakenteellisten dokumenttien käsittelyyn suunniteltu kuvauskieli. Hyper Text Markup Language, HTML on XML:n erityssovellus web-sivujen rakenteiden kuvaamiseen. HTML ei ole täysin puhdas XML-ratkaisu, mutta XHTML-mahdollistaa sivujen tuottamisen puhtaasti XML-sääntöjen mukaisesti.
+XML on rakenteellisen tiedon ja rakenteellisten dokumenttien käsittelyyn suunniteltu kuvauskieli. Se kehitettiin organisaatioiden väliseen tietojen siirtoon ja tarkoituksena oli luoda kevyempi vaihtoehto aiemmin käytetyille EDIFact-sanomille. Ajatuksena oli mahdollistaa erilaisten tietojen, kuten rahtikirjojen ja laskujen sähköinen siirto organisaatioiden välillä. Hyper Text Markup Language, HTML on XML:n erityssovellus web-sivujen rakenteiden kuvaamiseen. HTML ei ole täysin puhdas XML-ratkaisu, mutta XHTML-mahdollistaa sivujen tuottamisen puhtaasti XML-sääntöjen mukaisesti.
 
-Seuraavassa esimerkissä on XML-muotoista dataa:
+XML-tiedonsiirtoon voidaan käyttää varsinaisen `.xml`-datatiedoston lisäksi `.dtd`-tiedostoja (Document Type Definition) kuvaamaan dokumentin sisältöä ja sallittuja tietotyyppejä. Nykyisin siihen käytetään pääasiassa `.xsd`-tiedostoja (XML Schema Definition), jotka määrittelevät käytettävän nimiavarauuden, dokumentin rakenteen ja elementtien tiedot tarkemmin kuin `.dtd`-tiedostossa.
+
+Seuraavassa esimerkissä on XML-muotoista dataa, jonka rakenne on määritelty `smarthome.xsd`-skeematiedostossa.
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-model href="smarthome.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
@@ -62,6 +64,8 @@ Hyvin rakennetussa sovelluksessa elementtien rakenne ja käytetyt tietotyypit il
 
 </xs:schema>
 ```
+Skeematiedostossa on määritelty elementtien nimet ja `yksinkertaiset tietotyypit, kuten `xs:string`tai `xs:decimal`. Toistettavat tiedot on määritelty rakenteellisiksi tietotyypeiksi `xs:complexType`-asetuksella. `xs:sequence` viittaa toistuvaan tietoon.
+
 ## WFS-kyselyiden parametrit
 Ilmatieteen laitoksella on joukko valmiita kyselyitä, joiden avulla WFS-palvelimelta saadaan haluttuja tietoja. Dokumentaatio on osin vanhentunutta ja oikean tiedon hakeminen laitoksen internet sivuilta saattaa olla haastavaa. [https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt](https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt) -linkistä saa kuitenkin ajantasaisen listan kyselyistä ja niiden parametreista. Seuraavassa kuvassa on luotu kysely, joka antaa Turun Artukaisissa sijaitsevan sääaseman viimeisten 48 tunnin lämpötilatiedot.
 
