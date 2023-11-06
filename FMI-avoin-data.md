@@ -163,7 +163,17 @@ xml2objectArray(xmlData, template).then(result => {
     console.log(result)
 })
 ```
+Hyvä ohjelmointitapa edellyttää funktioiden ja erityisesti hieman mutkikkaampien dokumentointia itse ohjelmakoodiin, jotta toinen sovelluskehittäjä voi käyttää niitä ongelmitta. Seuraavassa esimerkissä edellinen funktio on dokumentoitu `JavaScript Docstrings`-laajennuksen avulla:
 
+```javascript
+/**  
+* Async function to convert XML data to array of JS-objects
+* @summary Returns an array of JS-objects from given XML according to a template
+* @param {str} xmlData The xml string to be converted
+* @param {[obj]} template instruction how to convert containing structure and tags 
+* @return {[obj]} JS-objects containing element names and values in correct datatype
+*/
+```
 > :bulb: Attribuutteja voi käyttää osana template määritystä. `@`-merkillä viitataan attribuuttiin. Esim. `place: @place`, jolloin objektin `place`-ominaisuudeksi tulee `place`-attribuutin arvo.
 
 ### XML-datan käsittely PostgreSQL-tietokannassa
