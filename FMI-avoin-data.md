@@ -145,7 +145,7 @@ Tulosjoukko näyttää seuraavalta:
 ```
 Tuloksista on tämän jälkeen helppo lähteä hakemaan haluttuja arvoja, esim. seuraavalla tavalla: `console.log('Temperature on 3rd entry is', result[2].temperature)`
 
-
+> :bulb: Attribuutteja voi käyttää osana template määritystä. `@`-merkillä viitataan attribuuttiin. Esim. `place: @place`, jolloin objektin `place`-ominaisuudeksi tulee `place`-attribuutin arvo.
 
 ## WFS-kyselyiden parametrit
 Ilmatieteen laitoksella on joukko valmiita kyselyitä, joiden avulla WFS-palvelimelta saadaan haluttuja tietoja. Dokumentaatio on osin vanhentunutta ja oikean tiedon hakeminen laitoksen internet sivuilta saattaa olla haastavaa. [https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt](https://www.ilmatieteenlaitos.fi/tallennetut-kyselyt) -linkistä saa kuitenkin ajantasaisen listan kyselyistä ja niiden parametreista. Seuraavassa kuvassa on luotu kysely, joka antaa Turun Artukaisissa sijaitsevan sääaseman viimeisten 48 tunnin lämpötilatiedot.
