@@ -150,7 +150,7 @@ Tuloksista on tämän jälkeen helppo lähteä hakemaan haluttuja arvoja, esim. 
 
 Async-Await-rakennetta käyttävien funktioiden kirjoittaminen vaatii tarkkuutta. Edellisen esimerkin funktio määriteltiin anonyymisti ja sitä kutsuttiin samssa koodissa. Koodin olisi voinut kirjoittaa myös seuraavasti:
 
-```javascipt
+```javascript
 // Define an asyncroneous function for creating JS-objects from xml data
 // Uses xml string and template as arguments, returns an array of JS-objects
 const xml2objectArray = async (xmlData, template) => {
