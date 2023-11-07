@@ -259,4 +259,8 @@ Kyselyissä käytetään aina samaa alku URL-tietoa: `https://opendata.fmi.fi/wf
 
 Esimerkkejä kyselyistä:
 
+* Turun tuulitiedot tunneittain
 `https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::observations::weather::hourly::multipointcoverage&place=turku&parameters=WindSpeedMS`
+
+* Turun lämpötilat tunneittain
+https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::observations::weather::hourly::multipointcoverage&place=turku&parameters=Temperature
