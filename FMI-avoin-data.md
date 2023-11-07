@@ -64,7 +64,7 @@ Hyvin rakennetussa sovelluksessa elementtien rakenne ja käytetyt tietotyypit il
 
 </xs:schema>
 ```
-Skeematiedostossa on määritelty elementtien nimet ja `yksinkertaiset tietotyypit, kuten `xs:string`tai `xs:decimal`. Toistettavat tiedot on määritelty rakenteellisiksi tietotyypeiksi `xs:complexType`-asetuksella. `xs:sequence` viittaa toistuvaan tietoon.
+Skeematiedostossa on määritelty elementtien nimet ja yksinkertaiset tietotyypit, kuten `xs:string` tai `xs:decimal`. Toistettavat tiedot on määritelty rakenteellisiksi tietotyypeiksi `xs:complexType`-asetuksella. `xs:sequence` viittaa toistuvaan tietoon.
 
 > :bulb: Edellisessä esimerkissä käytettiin pelkästään elementtien arvoja. Elementillä voi olla myös attribuutteja `<entry place="turku">` Ne eivät kuitenkaan tue rakenteellista tietoa, joten useimmissa tapauksissa on järkevintä käyttää arvoja.
 
