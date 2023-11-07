@@ -68,7 +68,7 @@ Skeematiedostossa on määritelty elementtien nimet ja `yksinkertaiset tietotyyp
 
 > :bulb: Edellisessä esimerkissä käytettiin pelkästään elementtien arvoja. Elementillä voi olla myös attribuutteja `<entry place="turku">` Ne eivät kuitenkaan tue rakenteellista tietoa, joten useimmissa tapauksissa on järkevintä käyttää arvoja.
 
-JavaScript-objektit voidaan tarvittaessa muuttaa JSON-muotoon `JSON.stringify()`-metodin avulla.
+
 
 ### XML-datan muuntaminen JSON-muotoon JavaScript-koodissa
 
@@ -175,6 +175,8 @@ Hyvä ohjelmointitapa edellyttää funktioiden ja erityisesti hieman mutkikkaamp
 */
 ```
 > :bulb: Attribuutteja voi käyttää osana template määritystä. `@`-merkillä viitataan attribuuttiin. Esim. `place: @place`, jolloin objektin `place`-ominaisuudeksi tulee `place`-attribuutin arvo.
+
+JavaScript-objektit voidaan tarvittaessa muuttaa JSON-muotoon `JSON.stringify()`-metodin avulla.
 
 ### XML-datan käsittely PostgreSQL-tietokannassa
 XML-dataa voidaan käsitellä myös tietokannassa SQL-komentojen avulla. Perinteiset XPath-komennot on poistettu vanhentuneina ja SQL-standardiin kuulumattomina. Ne toimivat kuitenkin edelleen ja niihin tottuneet voivat käyttää niitä edelleen. Niiden tilalle on luotu uusia funktioita, joita esitellään lyhyesti seuraavassa. Esimerkissä on luotu taulu `weather`, joka sisältää  seuraava dataa:
