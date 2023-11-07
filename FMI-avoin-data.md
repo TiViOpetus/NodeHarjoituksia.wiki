@@ -253,4 +253,10 @@ Sääasema kartalle sijoitettuna:
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/9632aebd-67a6-44cc-b3ee-9e3f83478be1)
 
-Maantieteelliset koordinaatit saa näkyviin lisäämällä tason attribuuttitauluun lasketut kentät `$x` ja `$y`, jotka löytyvät `Geometry`-ryhmästä.
+Maantieteelliset koordinaatit saa näkyviin lisäämällä tason attribuuttitauluun lasketut kentät `$x` ja `$y`, jotka löytyvät `Geometry`-ryhmästä.´
+
+Kyselyissä käytetään aina samaa alku URL-tietoa: `https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=`. Sen perään kirjoitetaan valmiiksi tallennetun kyselyn osoite: esim. säähavainnot useilta paikkakunnilta `fmi::observations::weather::hourly::multipointcoverage` Jos kyselyä voi muokata lisäparametreillä, ne lisätään valmiin kyselyn perään, esim. `&place=turku&parameters=WindSpeedMS` rajoittaa tulokset Turun mittausaseman tuulennopeustietoon.
+
+Esimerkkejä kyselyistä:
+
+`https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::observations::weather::hourly::multipointcoverage&place=turku&parameters=WindSpeedMS`
