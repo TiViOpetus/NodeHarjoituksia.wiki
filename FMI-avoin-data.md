@@ -271,3 +271,19 @@ Esimerkkejä kyselyistä:
 * Edelliset tiedot yhdessä kyselyssä
 `https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::observations::weather::hourly::multipointcoverage&place=turku&parameters=WindDirection,WindSpeedMS,Temperature`
 
+Enneustedataa voidaan hakea seuraavilla kyselyillä:
+
+
+
+Tietojen rajaamiseen voi käyttää seuraavia parametreja:
+
+*Pressure ilmanpaine
+*GeopHeight korkeusasema
+*Temperature lämpötila
+*DewPoint kastepiste
+*Humidity ilman kosteus
+*WindDirection tuulen suunta
+*WindSpeedMS tuulen nopeus m/s
+*WindVectorMS,,WindUMS ,WindVMS tuulitietoja vektorimuodossa m/s
+
+PrecipitationType,PrecipitationForm,TotalCloudCover,PoP,ProbabilityThunderstorm,MiddleAndLowCloudCover,LowCloudCover,MediumCloudCover,HighCloudCover,RadiationLW,RadiationGlobal,FogIntensity,WeatherSymbol1,WeatherSymbol3,Precipitation1h,FrostProbability,SevereFrostProbability,HourlyMaximumWindSpeed,HourlyMaximumGust,PotentialPrecipitationForm,PotentialPrecipitationType,WeatherNumber
