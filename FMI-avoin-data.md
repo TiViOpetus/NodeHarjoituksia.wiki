@@ -277,13 +277,34 @@ Enneustedataa voidaan hakea seuraavilla kyselyillä:
 
 Tietojen rajaamiseen voi käyttää seuraavia parametreja:
 
-*Pressure ilmanpaine
-*GeopHeight korkeusasema
-*Temperature lämpötila
-*DewPoint kastepiste
-*Humidity ilman kosteus
-*WindDirection tuulen suunta
-*WindSpeedMS tuulen nopeus m/s
-*WindVectorMS,,WindUMS ,WindVMS tuulitietoja vektorimuodossa m/s
-
-PrecipitationType,PrecipitationForm,TotalCloudCover,PoP,ProbabilityThunderstorm,MiddleAndLowCloudCover,LowCloudCover,MediumCloudCover,HighCloudCover,RadiationLW,RadiationGlobal,FogIntensity,WeatherSymbol1,WeatherSymbol3,Precipitation1h,FrostProbability,SevereFrostProbability,HourlyMaximumWindSpeed,HourlyMaximumGust,PotentialPrecipitationForm,PotentialPrecipitationType,WeatherNumber
+| Nimi | Tarkoitus |
+|---|---|
+Pressure | ilmanpaine
+GeopHeight | korkeusasema
+Temperature | lämpötila
+DewPoint | kastepiste
+Humidity | ilman kosteus
+WindDirection | tuulen suunta
+WindSpeedMS | tuulen nopeus m/s
+WindVectorMS, WindUMS, WindVMS | tuulitietoja vektorimuodossa m/s
+PrecipitationType | sadannan tyyppi
+PrecipitationForm | sadannan muoto
+TotalCloudCover | Pilvipeitto
+PoP | Sateen todennäköisyys (?)
+ProbabilityThunderstorm | Ukkosen todennäköisyys
+MiddleAndLowCloudCover | Pilvipeitto: ala- ja keskipilvet
+LowCloudCover | Pilvipeitto: alapilvet
+MediumCloudCover | Pilvipeitto: keskipilvet
+HighCloudCover | Pilvipeitto: yläpilvet
+RadiationLW | Ultraviolettisäteilyn määrä (?)
+RadiationGlobal | Auringon kokonaissäteily (?)
+FogIntensity | Sumun tiheys
+WeatherSymbol1, WeatherSymbol3 | Säämerkkejä kartalle
+Precipitation1h | Tunnin sademäärä
+FrostProbability | Hallan todennäköisyys
+SevereFrostProbability | Ankaran hallan todennäköisyys
+HourlyMaximumWindSpeed | Maksimi tuulen nopeus tunnin jaksolta (10 min keskituulen maksimi ?)
+HourlyMaximumGust | Maksimi tuulen puuska tunnin jaksolta
+PotentialPrecipitationForm | Todennköinen sadannan muoto
+PotentialPrecipitationType | Todennköinen sadannan tyyppi
+WeatherNumber | ?
