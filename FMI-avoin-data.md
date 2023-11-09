@@ -271,7 +271,10 @@ Esimerkkejä kyselyistä:
 * Edelliset tiedot yhdessä kyselyssä
 `https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::observations::weather::hourly::multipointcoverage&place=turku&parameters=WindDirection,WindSpeedMS,Temperature`
 
-Enneustedataa voidaan hakea seuraavilla kyselyillä:
+Ennustedataa voidaan hakea esim. seuraavalla kyselyllä:
+`https://opendata.fmi.fi/wfs/fin?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi::forecast::edited::weather::scandinavia::point::multipointcoverage&place=Turku&parameters=WindSpeedMS`
+
+Kyselyssä voi käyttää tarkentavina tai rajaavina ehtoina paikkaa tai seuraavan taulukon parametreja. Parametrit erotetaan toisistaan pilkulla. Pilkun jälkeen ei saa olla välilyöntiä.
 
 
 
@@ -279,16 +282,16 @@ Tietojen rajaamiseen voi käyttää seuraavia parametreja:
 
 | Nimi | Tarkoitus |
 |---|---|
-Pressure | ilmanpaine
-GeopHeight | korkeusasema
-Temperature | lämpötila
+Pressure | Ilmanpaine
+GeopHeight | Korkeusasema
+Temperature | Lämpötila
 DewPoint | kastepiste
-Humidity | ilman kosteus
-WindDirection | tuulen suunta
-WindSpeedMS | tuulen nopeus m/s
-WindVectorMS, WindUMS, WindVMS | tuulitietoja vektorimuodossa m/s
-PrecipitationType | sadannan tyyppi
-PrecipitationForm | sadannan muoto
+Humidity | Ilman kosteus
+WindDirection | Tuulen suunta
+WindSpeedMS | Tuulen nopeus m/s
+WindVectorMS, WindUMS, WindVMS | Tuulitietoja vektorimuodossa m/s
+PrecipitationType | Sadannan tyyppi
+PrecipitationForm | Sadannan muoto
 TotalCloudCover | Pilvipeitto
 PoP | Sateen todennäköisyys (?)
 ProbabilityThunderstorm | Ukkosen todennäköisyys
