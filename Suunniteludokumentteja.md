@@ -159,4 +159,11 @@ const query = require('./getPGData');
 // Define a query to get current price from the DB
     const currentPriceQuery = 'SELECT price FROM public.current_prices';
     query.getSqlData(currentPriceQuery).then((resultset) => {
+
+        // Set the price value according to the query (1st row, column price)
+        homePageData.price = resultset.rows[0]['price']
+
+        // Render index.handlebars and send dynamic data to the page
+        res.render('index', homePageData)
+    })
 ```
