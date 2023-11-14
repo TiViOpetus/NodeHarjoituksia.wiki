@@ -149,3 +149,14 @@ Koodissa tehtiin rakenteellinen muutos, jossa kaikki hakufunktiot perustuvat yht
 
 ![Refaktoroitu](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/117eba8e-3cd6-441a-90a3-bcc169f339e9)
 
+`app.sj`-tiedostossa tehdään kyselyt seuraavasti:
+
+``` javascript
+...
+// Module to run queries
+const query = require('./getPGData');
+...
+// Define a query to get current price from the DB
+    const currentPriceQuery = 'SELECT price FROM public.current_prices';
+    query.getSqlData(currentPriceQuery).then((resultset) => {
+```
