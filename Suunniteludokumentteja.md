@@ -144,5 +144,8 @@ Grafiikkasivun dynaamiset tiedot saadaan JavaScript koodiin upotetun handlebars-
   const renderedPriceArray = {{prices}};
 ```
 
+## Sivujen koodin refaktorointi
+Koodissa tehtiin rakenteellinen muutos, jossa kaikki hakufunktiot perustuvat yhteen asynkroniseen funktioon `getSqlData`. Funktio on määritelty tiedostossa `getPGData.js` Tulosjoukon saamiseen tarvittavat SQL-lauseet sijoitettiin suoraan reitityskoodiin `app.js`-tiedostossa. Uusi rakenne ilmenee seuraavasta kuvasta:
 
+![Untitled Diagram drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/54d952b9-f53b-44a8-ab52-42243de2a964)
 
