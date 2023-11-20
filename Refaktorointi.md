@@ -1,7 +1,11 @@
 # Ideasta toimivaksi koodiksi
 Monimutkaista ongelmaa on helppo ratkoa pieninä paloina. Rakennetaan yksikertaisia funktioita, jotka hoitava yhden toiminnon kerrallaan. Myöhemmin niitä on helpompi yhdistää suuremmaksi kokonaisuudeksi. Viimeisenä vaiheena tulevat niiden koostamiset luokkien metodeiksi ja luokkien tallentaminen uudelleen käytetäväksi moduuliksi.
 
-Seuraavassa esimerkissä lähdetään ratkaisemaan **Ilmatieteen laitoksen** aika-arvo-parien lataamista sovellukseemme. Tavoitteena on luoda funktio, jonka avulla data saadaan luettua Ilmatieteen laitoksen avoimen datan rajapinnan kautta. **PostMan**-sovelluksella tehtyjen testien avulla saatiin selville kyseluiden rakenne ja niiden tuottama data. Tämän lisäksi ohjelma tarjoaa koodikatkelmia eri ohjelmointikielillä, joilla vastaava data saadaan haettua. Seuraavassa Hailuodon säädatan hakemiseen tarvittava koodi ohjelman **Code snippet**-ruudusta luettuna:
+Seuraavassa esimerkissä lähdetään ratkaisemaan **Ilmatieteen laitoksen** aika-arvo-parien lataamista sovellukseemme. Tavoitteena on luoda funktio, jonka avulla data saadaan luettua Ilmatieteen laitoksen avoimen datan rajapinnan kautta. **PostMan**-sovelluksella tehtyjen testien avulla saatiin selville kyseluiden rakenne ja niiden tuottama data. Tämän lisäksi ohjelma tarjoaa koodikatkelmia eri ohjelmointikielillä, joilla vastaava data saadaan haettua.
+
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/e37c95d9-de9b-4360-8772-ecb3e1ebb7f9)
+
+Seuraavassa Hailuodon säädatan hakemiseen tarvittava koodi ohjelman **Code snippet**-ruudusta luettuna:
 
 ```javascript
 const axios = require('axios');
