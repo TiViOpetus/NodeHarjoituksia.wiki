@@ -115,6 +115,8 @@ axios.request(axiosConfig).then((response) => {
 ```
 Konsolitulostuksen tilalle voi jo ruveta miettimään SQL-lauseen muodostamista `microservice.js`-moduulista lytyvän koodin perusteella.
 
+> :warning: Erilaisten työkalujen kuten postmanin tai tekoälysovellusten tuottamassa koodissa voi olla virheitä tai ylimääräistä koodia. Esim. postman lisää koodiin tarpeettoman ja itse asiassa haitallisen `JSON.stringify(response.data)`-funktion. Ilman muunnosta koodi toimii halutulla tavalla.
+
 Seuraavana askeleena koodin refaktoroinnissa voisi olla uuden funktion rakentaminen, joka suorittaa molemmat tehtävät: hakee datan ja muuntaa sen tietokantaan sopivaan muotoon. Se myöskin lisää tiedon minkä sääaseman datasta on kyse. Koodi voisi näyttää vaikkapa seuraavalta:
 
 ```javascript
