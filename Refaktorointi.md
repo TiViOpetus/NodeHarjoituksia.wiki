@@ -115,7 +115,7 @@ axios.request(axiosConfig).then((response) => {
 ```
 Konsolitulostuksen tilalle voi jo ruveta miettimään SQL-lauseen muodostamista `microservice.js`-moduulista lytyvän koodin perusteella.
 
-Seuraavana askeleena koodin refaktoroinnissa voisi olla uuden funktion rakentaminen, joka suorittaa molemmat tehtävät: hakee datan ja muuntaa sen tietokantaan sopivaan muotoon:
+Seuraavana askeleena koodin refaktoroinnissa voisi olla uuden funktion rakentaminen, joka suorittaa molemmat tehtävät: hakee datan ja muuntaa sen tietokantaan sopivaan muotoon. Se myöskin lisää tiedon minkä sääaseman datasta on kyse. Koodi voisi näyttää vaikkapa seuraavalta:
 
 ```javascript
 // This function combines fething and transforming
