@@ -190,3 +190,12 @@ class WeatherObservationTimeValuePair {
   })
 }}
 ```
+
+Luokkaa on testattu seuraavalla pikatestillä ja havaittu sen palauttavan oikeat tiedot:
+
+```javascript
+const timeValuePair = new WeatherObservationTimeValuePair('Turku', 't2m', 'temperature');
+console.log(timeValuePair.url)
+console.log(timeValuePair.xmlTemplate)
+timeValuePair.getFMIDataAsXML()
+```
