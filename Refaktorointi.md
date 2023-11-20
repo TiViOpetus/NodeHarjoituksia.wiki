@@ -1,0 +1,144 @@
+# Ideasta toimivaksi koodiksi
+Monimutkaista ongelmaa on helppo ratkoa pieninä paloina. Rakennetaan yksikertaisia funktioita, jotka hoitava yhden toiminnon kerrallaan. Myöhemmin niitä on helpompi yhdistää suuremmaksi kokonaisuudeksi. Viimeisenä vaiheena tulevat niiden koostamiset luokkien metodeiksi ja luokkien tallentaminen uudelleen käytetäväksi moduuliksi.
+
+Seuraavassa esimerkissä lähdetään ratkaisemaan **Ilmatieteen laitoksen** aika-arvo-parien lataamista sovellukseemme. Tavoitteena on luoda funktio, jonka avulla data saadaan luettua Ilmatieteen laitoksen avoimen datan rajapinnan kautta. **PostMan**-sovelluksella tehtyjen testien avulla saatiin selville kyseluiden rakenne ja niiden tuottama data. Tämän lisäksi ohjelma tarjoaa koodikatkelmia eri ohjelmointikielillä, joilla vastaava data saadaan haettua. Seuraavassa Hailuodon säädatan hakemiseen tarvittava koodi ohjelman **Code snippet**-ruudusta luettuna:
+
+```javascript
+const axios = require('axios');
+
+let config = {
+  method: 'get',
+  maxBodyLength: Infinity,
+  url: 'https://opendata.fmi.fi/wfs/fin?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi::observations::weather::timevaluepair&place=Hailuoto&parameters=t2m,ws_10min',
+  headers: { }
+};
+
+axios.request(config)
+.then((response) => {
+  console.log(JSON.stringify(response.data));
+})
+.catch((error) => {
+  console.log(error);
+});
+```
+
+Koodi antaa hyvän lähtökohdan oman koodin kirjoittamiseen. Se voisi näyttää esim. seuraavalta:
+
+```javascript
+// A MODULE FOR FETCHING FMI OBSERVATIONS AND FORECASTS
+// AND SAVING RETRIEVED DATA TO A DATABASE
+// ====================================================
+
+// LIBRARIES AND MODULES
+// ---------------------
+
+// Axios for using http or https requests to get data
+const axios = require('axios');
+
+// Camaro to parse and beautify XML data
+const { transform, prettyPrint } = require('camaro');
+
+// XML URLS AND PARSING TEMPLATES
+// -----------------------------
+
+// Axios configuration template for HTTP and HTTPS get operations
+const axiosConfig = {
+  method: 'get',
+  maxBodyLength: 'infinity',
+  url: '',
+  headers: {},
+};
+
+// Camaro template for parsing WFS data in XML format -temperature
+const temperatureTemplate = [
+  'wfs:FeatureCollection/wfs:member/omso:PointTimeSeriesObservation/om:result/wml2:MeasurementTimeseries/wml2:point/wml2:MeasurementTVP',
+  {
+    timeStamp: 'wml2:time',
+    temperature: 'number(wml2:value)',
+  },
+];
+
+// Url to use when fethcing temperature data
+const temperatureUrl =
+  'https://opendata.fmi.fi/wfs/fin?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi::observations::weather::timevaluepair&place=Turku&parameters=t2m';
+```
+
+Koodiin voi lisätä jo aiemmin tehdystä `pickTimeValuePairs.js`-moduulista funktion, jolla saatiin muutettua XML-muotoinen data objektivektoriksi. Koodi oli seuraava:
+
+```javascript
+// FUNCTIONS TO GET AND PARSE FMI DATA
+// -----------------------------------
+
+/**
+ * Async function to convert XML data to an array of JS-objects
+ * @summary Returns an array of JS-objects from given XML according to a template
+ * @param {str} xmlData The xml string to be converted
+ * @param {[obj]} template instruction how to convert containing structure and tags
+ * @return {[obj]} JS-objects containing element names and values in correct datatype
+ */
+const xml2objectArray = async (xmlData, template) => {
+  const result = await transform(xmlData, template);
+  return result;
+};
+```
+Yhdistämällä tämä Postmanin tuottamaan Axios-koodiin päästään esim. seuraavaan koodiin:
+
+```javascript
+// Get WFS data from FMI and convert it to an array of time-value-pairs
+// --------------------------------------------------------------------
+
+// Set the URL of the end point in Axios configuration
+axiosConfig.url = temperatureUrl;
+
+// Call Axios request to get data (and show it)
+
+axios.request(axiosConfig).then((response) => {
+  // If promise has been fulfilled convert data to an array
+  // XML is in the data portion (ie. body) of the response
+  xml2objectArray(response.data, temperatureTemplate)
+    .then((result) => {
+      // Loop the array and insert values into table
+      result.forEach((element) => {
+        let values = [element.timeStamp, element.temperature];
+        console.log(values);
+      });
+    })
+    .catch((error) => {
+      // if rejected handle the error
+      console.log(error);
+    });
+});
+```
+Konsolitulostuksen tilalle voi jo ruveta miettimään SQL-lauseen muodostamista `microservice.js`-moduulista lytyvän koodin perusteella.
+
+Seuraavana askeleena koodin refaktoroinnissa voisi olla uuden funktion rakentaminen, joka suorittaa molemmat tehtävät: hakee datan ja muuntaa sen tietokantaan sopivaan muotoon:
+
+```javascript
+// This function combines fething and transforming
+const getTimeValuePairs = (place, url, template) => {
+  axiosConfig.url = url; // Set the Axios URL
+  axios
+    .request(axiosConfig) // Make the request
+    .then((response) => {
+      // If promise has been fulfilled convert data to an array
+      // XML is in the data portion (ie. body) of the response
+      xml2objectArray(response.data, template)
+        .then((result) => {
+          // Loop the array and insert values into table
+          result.forEach((element) => {
+            let values = [place, element.timeStamp, element.temperature];
+            console.log(values);
+          });
+        })
+
+        .catch((error) => {
+          // if rejected handle the error
+          console.log(error);
+        });
+    });
+};
+
+// And a quick test for the function
+getTimeValuePairs('Turku', temperatureUrl, temperatureTemplate);
+```
+Koodi ei ole kuitenkaan vielä tarpeeksi yleispätevä kaikkien sääasemien tietojen hakemiseksi. Yhtenä ratkaisuna saattaisi olla luokka, jonka olionmuodostimelle annetaan argumenteiksi paikkakunta, halutun säätiedon koodi sekä sen nimi tietokantaan tallennusta varten.
