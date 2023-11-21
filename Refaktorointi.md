@@ -217,3 +217,9 @@ console.log(timeValuePair.xmlTemplate)
 timeValuePair.getFMIDataAsXML()
 ```
 > 🦺 Harjoitus: lisää aiemmat funktiot luokan metodeiksi ml. tietokantaan tallennus.
+
+| parameterCode | tieto |
+|---|---|
+t2m | Lämpotila
+ws_10min | 10 minuutin keskituuli
+wd_10min | 10 minuutin keskituulen suunta
