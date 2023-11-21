@@ -189,7 +189,8 @@ class WeatherObservationTimeValuePair {
         headers: {},
       };
   }
-
+  
+  // A method to test that weather data is available in a correct form
   getFMIDataAsXML() {
     axios.request(this.axiosConfig).then((response) => {
         console.log(response.data)
@@ -205,3 +206,4 @@ console.log(timeValuePair.url)
 console.log(timeValuePair.xmlTemplate)
 timeValuePair.getFMIDataAsXML()
 ```
+> 🦺 Harjoitus: lisää aiemmat funktiot luokan metodeiksi ml. tietokantaan tallennus.
