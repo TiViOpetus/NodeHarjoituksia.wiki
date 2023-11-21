@@ -1,7 +1,7 @@
 # Ideasta toimivaksi koodiksi
 Monimutkaista ongelmaa kannattaa ratkoa pieninä paloina. Rakennetaan yksikertaisia funktioita, jotka hoitavat yhden toiminnon kerrallaan. Myöhemmin niitä on helppo yhdistää suuremmaksi kokonaisuudeksi. Viimeisenä vaiheena tulevat funktioiden ja asetusten koostamiset luokkien metodeiksi ja luokkien tallentaminen uudelleen käytettäväksi moduuliksi.
 
-Seuraavassa esimerkissä lähdetään rakentamaan **Ilmatieteen laitoksen** aika-arvo-parien lataamista sovellukseemme. Tavoitteena on luoda funktio, jonka avulla data saadaan luettua Ilmatieteen laitoksen avoimen datan rajapinnan kautta. **PostMan**-sovelluksella tehtyjen testien avulla saatiin selville kyselyiden rakenne ja niiden tuottama data. Tämän lisäksi ohjelma tarjoaa koodikatkelmia eri ohjelmointikielillä, joita käyttämällä tarvittajva data saadaan haettua. Niistä voi valita itselleen sopivimman. NPM:n sivuilta voi selvittää, mitkä kirjastot ovat aktiivisessa kehittämisvaiheessa tai jo vanhentuneita.
+Seuraavassa esimerkissä lähdetään rakentamaan **Ilmatieteen laitoksen** aika-arvo-parien lataamista sovellukseemme. Tavoitteena on luoda funktio, jonka avulla data saadaan luettua Ilmatieteen laitoksen avoimen datan rajapinnan kautta. **PostMan**-sovelluksella tehtyjen testien avulla saatiin selville kyselyiden rakenne ja niiden tuottama data. Tämän lisäksi ohjelma tarjoaa koodikatkelmia eri ohjelmointikielillä, joita käyttämällä tarvittajva data saadaan haettua. Niistä voi valita itselleen sopivimman. **NPM**:n sivuilta voi selvittää, mitkä kirjastot ovat aktiivisessa kehittämisvaiheessa tai jo vanhentuneita.
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/e37c95d9-de9b-4360-8772-ecb3e1ebb7f9)
 
@@ -69,6 +69,7 @@ const temperatureUrl =
   'https://opendata.fmi.fi/wfs/fin?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi::observations::weather::timevaluepair&place=Turku&parameters=t2m';
 ```
 ## Funktioita osatehtävien ratkaisemiseksi
+
 Koodiin voi lisätä jo aiemmin tehdystä `pickTimeValuePairs.js`-moduulista funktion, jolla saatiin muutettua XML-muotoinen data objektivektoriksi. Koodi oli seuraava:
 
 ```javascript
@@ -87,7 +88,7 @@ const xml2objectArray = async (xmlData, template) => {
   return result;
 };
 ```
-Yhdistämällä tämä Postmanin tuottamaan Axios-koodiin päästään esim. seuraavaan koodiin:
+Yhdistämällä tämä Postmanin tuottamaan **Axios**-koodiin päästään esim. seuraavaan koodiin:
 
 ```javascript
 // Get WFS data from FMI and convert it to an array of time-value-pairs
