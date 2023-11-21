@@ -1,5 +1,5 @@
 # Ideasta toimivaksi koodiksi
-Monimutkaista ongelmaa kannattaa ratkoa pieninä paloina. Rakennetaan yksikertaisia funktioita, jotka hoitava yhden toiminnon kerrallaan. Myöhemmin niitä on helppo yhdistää suuremmaksi kokonaisuudeksi. Viimeisenä vaiheena tulevat funktioiden ja asetusten koostamiset luokkien metodeiksi ja luokkien tallentaminen uudelleen käytetäväksi moduuliksi.
+Monimutkaista ongelmaa kannattaa ratkoa pieninä paloina. Rakennetaan yksikertaisia funktioita, jotka hoitavat yhden toiminnon kerrallaan. Myöhemmin niitä on helppo yhdistää suuremmaksi kokonaisuudeksi. Viimeisenä vaiheena tulevat funktioiden ja asetusten koostamiset luokkien metodeiksi ja luokkien tallentaminen uudelleen käytetäväksi moduuliksi.
 
 Seuraavassa esimerkissä lähdetään rakentamaan **Ilmatieteen laitoksen** aika-arvo-parien lataamista sovellukseemme. Tavoitteena on luoda funktio, jonka avulla data saadaan luettua Ilmatieteen laitoksen avoimen datan rajapinnan kautta. **PostMan**-sovelluksella tehtyjen testien avulla saatiin selville kyselyiden rakenne ja niiden tuottama data. Tämän lisäksi ohjelma tarjoaa koodikatkelmia eri ohjelmointikielillä, joilla vastaava data saadaan haettua. Niistä voi valita itselleen sopivimman. NPM:n sivuilta voi selvittää, mitkä kirjastot ovat aktiivisessa kehittämisvaiheessa tai jo vanhentuneita.
 
