@@ -220,6 +220,6 @@ timeValuePair.getFMIDataAsXML()
 
 | parameterCode | tieto |
 |---|---|
-t2m | Lämpotila
+t2m | Lämpötila
 ws_10min | 10 minuutin keskituuli
 wd_10min | 10 minuutin keskituulen suunta
