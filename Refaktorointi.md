@@ -1,7 +1,7 @@
 # Ideasta toimivaksi koodiksi
 Monimutkaista ongelmaa kannattaa ratkoa pieninä paloina. Rakennetaan yksikertaisia funktioita, jotka hoitavat yhden toiminnon kerrallaan. Myöhemmin niitä on helppo yhdistää suuremmaksi kokonaisuudeksi. Viimeisenä vaiheena tulevat funktioiden ja asetusten koostamiset luokkien metodeiksi ja luokkien tallentaminen uudelleen käytetäväksi moduuliksi.
 
-Seuraavassa esimerkissä lähdetään rakentamaan **Ilmatieteen laitoksen** aika-arvo-parien lataamista sovellukseemme. Tavoitteena on luoda funktio, jonka avulla data saadaan luettua Ilmatieteen laitoksen avoimen datan rajapinnan kautta. **PostMan**-sovelluksella tehtyjen testien avulla saatiin selville kyselyiden rakenne ja niiden tuottama data. Tämän lisäksi ohjelma tarjoaa koodikatkelmia eri ohjelmointikielillä, joilla vastaava data saadaan haettua. Niistä voi valita itselleen sopivimman. NPM:n sivuilta voi selvittää, mitkä kirjastot ovat aktiivisessa kehittämisvaiheessa tai jo vanhentuneita.
+Seuraavassa esimerkissä lähdetään rakentamaan **Ilmatieteen laitoksen** aika-arvo-parien lataamista sovellukseemme. Tavoitteena on luoda funktio, jonka avulla data saadaan luettua Ilmatieteen laitoksen avoimen datan rajapinnan kautta. **PostMan**-sovelluksella tehtyjen testien avulla saatiin selville kyselyiden rakenne ja niiden tuottama data. Tämän lisäksi ohjelma tarjoaa koodikatkelmia eri ohjelmointikielillä, joita käyttämällä tarvittajva data saadaan haettua. Niistä voi valita itselleen sopivimman. NPM:n sivuilta voi selvittää, mitkä kirjastot ovat aktiivisessa kehittämisvaiheessa tai jo vanhentuneita.
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/e37c95d9-de9b-4360-8772-ecb3e1ebb7f9)
 
