@@ -26,7 +26,9 @@ axios.request(config)
 });
 ```
 
-Koodi antaa hyvän lähtökohdan oman koodin kirjoittamiseen. Se voisi näyttää esim. seuraavalta:
+## Moduuli tehtävän ratkaisemiseen
+
+Postman-koodi antaa hyvän lähtökohdan oman koodin kirjoittamiseen. Se voisi näyttää esim. seuraavalta:
 
 ```javascript
 // A MODULE FOR FETCHING FMI OBSERVATIONS AND FORECASTS
@@ -66,7 +68,7 @@ const temperatureTemplate = [
 const temperatureUrl =
   'https://opendata.fmi.fi/wfs/fin?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi::observations::weather::timevaluepair&place=Turku&parameters=t2m';
 ```
-
+## Funktioita osatehtävien ratkaisemiseksi
 Koodiin voi lisätä jo aiemmin tehdystä `pickTimeValuePairs.js`-moduulista funktion, jolla saatiin muutettua XML-muotoinen data objektivektoriksi. Koodi oli seuraava:
 
 ```javascript
@@ -119,6 +121,8 @@ Konsolitulostuksen tilalle voi jo ruveta miettimään SQL-lauseen muodostamista 
 
 > 🦺 Harjoitus: lisää tarvittava koodi tietokantaan tallennusta varten
 
+## Ratkaisujen yhdistäminen monimutkaisemmaksi funktioksi
+
 Seuraavana askeleena koodin refaktoroinnissa voisi olla uuden funktion rakentaminen, joka suorittaa molemmat tehtävät: hakee datan ja muuntaa sen tietokantaan sopivaan muotoon. Se myöskin lisää tiedon minkä sääaseman datasta on kyse. Koodi voisi näyttää vaikkapa seuraavalta:
 
 ```javascript
@@ -149,7 +153,10 @@ const getTimeValuePairs = (place, url, template) => {
 // And a quick test for the function
 getTimeValuePairs('Turku', temperatureUrl, temperatureTemplate);
 ```
-Koodi ei ole kuitenkaan vielä tarpeeksi yleispätevä kaikkien sääasemien tietojen hakemiseksi. Yhtenä ratkaisuna saattaisi olla luokka, jonka olionmuodostimelle annetaan argumenteiksi paikkakunta, halutun säätiedon koodi sekä sen nimi tietokantaan tallennusta varten.
+
+## Asetusten ja funktioiden pakkaaminen luokaksi
+
+Edellisten esimerkkien koodi ei ole kuitenkaan vielä tarpeeksi yleispätevä kaikkien sääasemien tietojen hakemiseksi. Yhtenä ratkaisuna saattaisi olla luokka, jonka olionmuodostimelle annetaan argumenteiksi paikkakunta, halutun säätiedon koodi sekä sen nimi tietokantaan tallennusta varten.
 Seuraavassa koodikatkelmassa on hahmoteltu luokkaa ja sen metodeja:
 
 ```javascript
