@@ -328,8 +328,13 @@ Sovelluksessa voidaan käyttää useita eri tyyppisiä kyselyitä. Helpointa on 
 Havaintoaineisto voidaan kysyä valmiiksi tallennetulla kysylyllä, jota täydennetään `place` ja `parameters` avainten avulla. Esimerkki lämpötilaennusteen hakemisesta Turkuun: 
 `https://opendata.fmi.fi/wfs/fin?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi::observations::weather::timevaluepair&place=Turku&parameters=t2m`
 
-Tarkista parametrien nimet edellisen kappaleen taulukosta
+Tarkista parametrien nimet edellisen kappaleen taulukosta.
+
 ### Sääennusteet
 Ennuste voidaan kysyä valmiiksi tallennetulla kysylyllä, jota täydennetään `place` ja `parameters` avainten avulla. Esimerkki lämpötilaennusteen hakemisesta Turkuun: 
 
 `https://opendata.fmi.fi/wfs/fin?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=ecmwf::forecast::surface::point::timevaluepair&place=Turku&parameters=Temperature` 
+
+Ennusteen data tietokannan taulussa näyttää seuraavalta:
+
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/717a8ce3-d162-468a-a26b-a3f3761eb822)
