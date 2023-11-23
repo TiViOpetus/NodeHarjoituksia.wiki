@@ -312,7 +312,7 @@ PotentialPrecipitationForm | Todennköinen sadannan muoto
 PotentialPrecipitationType | Todennköinen sadannan tyyppi
 WeatherNumber | ?
 
-Säähavainnoissa ja -ennusteissa käytetään eri termejä. Seuraavassa taulukossa meitä kiinnostavat termit:
+Säähavainnoissa ja -ennusteissa käytetään eri parametrien nimi. Seuraavassa taulukossa meitä kiinnostavat parametrit:
 
 | Havainto | Ennuste | Tarkoitus |
 |---|---|---|
