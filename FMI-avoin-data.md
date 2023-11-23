@@ -338,3 +338,7 @@ Ennuste voidaan kysyä valmiiksi tallennetulla kysylyllä, jota täydennetään 
 Ennusteen data tietokannan taulussa näyttää seuraavalta:
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/717a8ce3-d162-468a-a26b-a3f3761eb822)
+
+Jos tuulen nopeusdataa ei ole saatavilla, mutta vektorimuotoinen data on käytettävissä voi noudattaa seuraavaa ohjetta:
+
+> "Alternatively, the wind vector can be split into two orthogonal components: the zonal wind u ( eastward_wind ) and the meridional wind v ( northward_wind ). Wind speed is instead calculated from the wind components through ws = sqrt(u^2 + v^2) ."
