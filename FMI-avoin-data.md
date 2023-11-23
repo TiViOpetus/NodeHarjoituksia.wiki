@@ -311,3 +311,11 @@ HourlyMaximumGust | Maksimi tuulen puuska tunnin jaksolta
 PotentialPrecipitationForm | Todennköinen sadannan muoto
 PotentialPrecipitationType | Todennköinen sadannan tyyppi
 WeatherNumber | ?
+
+Säähavainnoissa ja -ennusteissa käytetään eri termejä. Seuraavassa taulukossa meitä kiinnostavat termit:
+
+| Havainto | Ennuste | Tarkoitus |
+|---|---|---|
+t2m | Temperature | Lämpötila C
+ws_10min | WindSpeedMS | Tuulen nopeus m/s
+wd_10min | WindDirection | Tuulen suunta asteina
