@@ -319,3 +319,17 @@ Säähavainnoissa ja -ennusteissa käytetään eri parametrien nimi. Seuraavassa
 t2m | Temperature | Lämpötila C
 ws_10min | WindSpeedMS | Tuulen nopeus m/s
 wd_10min | WindDirection | Tuulen suunta asteina
+
+## Sovelluksessa käytetyt kyselyt
+
+Sovelluksessa voidaan käyttää useita eri tyyppisiä kyselyitä. Helpointa on kuitenkin käyttää aika-arvo-pareja tuottavia kyselyitä.
+
+### Säähavainnot
+Havaintoaineisto voidaan kysyä valmiiksi tallennetulla kysylyllä, jota täydennetään `place` ja `parameters` avainten avulla. Esimerkki lämpötilaennusteen hakemisesta Turkuun: 
+`https://opendata.fmi.fi/wfs/fin?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi::observations::weather::timevaluepair&place=Turku&parameters=t2m`
+
+Tarkista parametrien nimet edellisen kappaleen taulukosta
+### Sääennusteet
+Ennuste voidaan kysyä valmiiksi tallennetulla kysylyllä, jota täydennetään `place` ja `parameters` avainten avulla. Esimerkki lämpötilaennusteen hakemisesta Turkuun: 
+
+`https://opendata.fmi.fi/wfs/fin?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=ecmwf::forecast::surface::point::timevaluepair&place=Turku&parameters=Temperature` 
