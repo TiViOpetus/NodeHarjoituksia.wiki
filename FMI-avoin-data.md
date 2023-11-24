@@ -343,4 +343,5 @@ Jos tuulen nopeusdataa ei ole saatavilla, mutta vektorimuotoinen data on käytet
 
 > "Alternatively, the wind vector can be split into two orthogonal components: the zonal wind u ( eastward_wind ) and the meridional wind v ( northward_wind ). Wind speed is instead calculated from the wind components through ws = sqrt(u^2 + v^2) ." Myös tästä linkistä löytyy tietoa tuulivektoreiden käytöstä ja laskennasta: http://colaweb.gmu.edu/dev/clim301/lectures/wind/wind-uv
 
-![Tuulivektorit-Page-2 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/5fff7169-b432-47a8-a565-0f32b94e1e7b)
+![Tuulivektorit-Page-2 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/2bfa54c8-d8ba-4d0b-bedd-6766047d878a)
+
