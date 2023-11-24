@@ -349,11 +349,11 @@ Seuraavassa kuvassa on esitetty tuulivektoreiden laskennan taustalla olevaa mate
 
 Esimerkissä u-vektorin suuruus on 3 ja v-vektorin suuruus -4. Neliöiden summa on tällöin 25 ja sen neliöjuuri 5. Tuulen nopeus on tässä tapauksessa 5 m/s.
 
-Tuulen suunnan laskeminen vaatii trigonometristen funktioiden käyttämistä. Niiden tuloksena saadaan x-y-koordinaatioston suunta:
+Tuulen suunnan laskeminen vaatii trigonometristen funktioiden käyttämistä. Niiden tuloksena saadaan xy-koordinaatioston suunta:
 
 ![Tuulivektorit-Page-3 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/bfa0ec90-cbb4-4064-b994-108c9cffb528)
 
-Kulma voidaan laskea, kun u-vektorin pituus ei ole 0. jos se on 0, tangentin kääneisfunktiota ei ole olemassa. Lisäksi on huomioitava ovatko u ja v positiivisia vai negatiivisia oikean kulman laskemiseksi. Näin lasketut kulmat on vielä muunnettava ilmansuuntien ilmoittamisessa käytettäviksi asteiksi. Maantieteessä pohjoinen on 0°, itä 90°, etelä 180° ja länsi 270° ja kiertosuunta myötäpäivään, mutta xy-koordinaatistossa taas 0° on positiivisella x-akselilla, 90° positiiviella y-akselilla, 180° negatiivisella x-akselilla ja 270° negatiivisella y-akselilla.
+Kulma voidaan laskea, kun u-vektorin pituus ei ole 0. jos se on 0, tangentin kääneisfunktiota ei ole olemassa. Lisäksi on huomioitava ovatko u ja v positiivisia vai negatiivisia oikean kulman laskemiseksi. Näin lasketut kulmat on vielä muunnettava ilmansuuntien ilmoittamisessa käytettäviksi kompassiruusun asteiksi. Maantieteessä pohjoinen on 0°, itä 90°, etelä 180° ja länsi 270° ja kiertosuunta myötäpäivään, mutta xy-koordinaatistossa taas 0° on positiivisella x-akselilla, 90° positiiviella y-akselilla, 180° negatiivisella x-akselilla ja 270° negatiivisella y-akselilla ja kiertosuunta vastapäivään.
 
 ![Tuulivektorit-Page-3B drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/dfbc0fe8-1035-47ef-84a4-0fc348498b07)
 
