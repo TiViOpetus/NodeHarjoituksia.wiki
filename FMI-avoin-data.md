@@ -368,6 +368,7 @@ let vVector = -4
 let xyAngleRad = Math.atan2(uVector, vVector) // atan2 returns angle in radians
 let xyAngleDeg = xyAngleRad / 360 * 2 * Math.PI // convert radians to degrees
 let windAngle = 270 - xyAngleDeg // convert x-y plane directions to wind directions
+let windSpeed = Math.sqrt(uVector**2 + vVector**2) // calcultate wind speed accordint to the Pythagoras theorem
 ```
 Seuraavassa kuvassa on perusmääritelmät trigonometriaan liittyvistä käsitteistä:
 
