@@ -365,9 +365,9 @@ Asiakaslähtöisesti ajateltuna ennusteet olisi pitänyt laatia siten, että dat
 ```javascript
 let uVector = 3
 let vVector = -4
-let xyAngleRad = Math.atan2(uVector, vVector)
-let xyAngleDeg = xyAngleRad / 360 * 2 * Math.PI
-let windAngle = 270 - xyAngleDeg
+let xyAngleRad = Math.atan2(uVector, vVector) // atan2 returns angle in radians
+let xyAngleDeg = xyAngleRad / 360 * 2 * Math.PI // convert radians to degrees
+let windAngle = 270 - xyAngleDeg // convert x-y plane directions to wind directions
 ```
 Seuraavassa kuvassa on perusmääritelmät trigonometriaan liittyvistä käsitteistä:
 
