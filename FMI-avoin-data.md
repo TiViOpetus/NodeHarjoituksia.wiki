@@ -341,7 +341,7 @@ Ennusteen data tietokannan taulussa näyttää seuraavalta:
 
 Jos tuulen nopeusdataa ei ole saatavilla, mutta vektorimuotoinen data on käytettävissä voi noudattaa seuraavaa ohjetta:
 
-> "Alternatively, the wind vector can be split into two orthogonal components: the zonal wind u ( eastward_wind ) and the meridional wind v ( northward_wind ). Wind speed is instead calculated from the wind components through ws = sqrt(u^2 + v^2) ." Myös tästä linkistä löytyy tietoa tuulivektoreiden käytöstä ja laskennasta: http://colaweb.gmu.edu/dev/clim301/lectures/wind/wind-uv
+> "Alternatively, the wind vector can be split into two orthogonal components: the zonal wind u ( eastward_wind ) and the meridional wind v ( northward_wind ). Wind speed is instead calculated from the wind components through ws = sqrt(u^2 + v^2) ." 
 
 ### Vektorien yhteenlasku
 Seuraavassa kuvassa on esitetty tuulivektoreiden laskennan taustalla olevaa matematiikkaa. Vektorilaskentaa ei nykyisin enää opeteta yläasteella, mutta se on periaatteessa melko yksinkertaista. Esimerkissä muodostetaan tuulivektori, joka koostuu kahdesta eri vektorista u ja v. Niitä voidaan myös kutsua tuulen vaaka (x) ja pystykomponenteiksi (y) xy-koordinaatistossa. Komonenttien summavektori on varsinainen tuulivektori, jolla on laskettavissa oleva suunta ja suuruus.
@@ -384,7 +384,7 @@ const wind = (uVector, vVector) => {
         geographicAngle = 90 - xyAngleDeg ;
     }
     
-    // Wind blow from opposite direction
+    // Wind blows from opposite direction
     if (geographicAngle < 180) {
         windAngle = geographicAngle + 180;
     }
