@@ -345,7 +345,8 @@ Jos tuulen nopeusdataa ei ole saatavilla, mutta vektorimuotoinen data on käytet
 
 Seuraavassa kuvassa on esitetty tuulivektoreiden laskennan taustalla olevaa matematiikkaa. Vektorilaskentaa ei nykyisin enää opeteta yläasteella, mutta se on periaatteessa melko yksinkertaista. Esimerkissä muodostetaan tuulivektori, joka koostuu kahdesta eri vektorista u ja v. Niitä voidaan myös kutsua tuulen vaaka (x) ja pystykomponenteiksi (y) xy-koordinaatistossa. Komonenttien summavektori on varsinainen tuulivektori, jolla on laskettavissa oleva suunta ja suuruus.
 
-![Tuulivektorit-Page-2 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/7b8de1e0-4319-4f86-bc31-f5e7e010eaa8)
+![Tuulivektorit-Page-2 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/1289bea0-f252-4d27-be5a-67601028af4f)
+
 
 Esimerkissä u-vektorin suuruus on 3 ja v-vektorin suuruus -4. Neliöiden summa on tällöin 25 ja sen neliöjuuri 5. Tuulen nopeus on tässä tapauksessa 5 m/s.
 
@@ -363,9 +364,9 @@ Asiakaslähtöisesti ajateltuna ennusteet olisi pitänyt laatia siten, että dat
 ```javascript
 let uVector = 3
 let vVector = -4
-let xyAngleRad = Math.atan2(uvector, vVector)
+let xyAngleRad = Math.atan2(uVector, vVector)
 let xyAngleDeg = xyAngleRad / 360 * 2 * Math.PI
-let geoAngle = 270 - xyAngleDeg
+let windAngle = 270 - xyAngleDeg
 ```
 
 
