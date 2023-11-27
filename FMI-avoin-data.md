@@ -349,7 +349,7 @@ Seuraavassa kuvassa on esitetty tuulivektoreiden laskennan taustalla olevaa mate
 ![Tuulivektorit-Page-2 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/1289bea0-f252-4d27-be5a-67601028af4f)
 
 
-Esimerkissä u-vektorin suuruus on 3 ja v-vektorin suuruus -4. Neliöiden summa on tällöin 25 ja sen neliöjuuri 5. Tuulen nopeus on tässä tapauksessa 5 m/s.
+Esimerkissä u-vektorin suuruus on 3 m/s ja v-vektorin suuruus -4 m/s. Neliöiden summa on tällöin 25 ja sen neliöjuuri 5. Tuulen nopeus on tässä tapauksessa 5 m/s.
 
 Tuulen suunnan laskeminen vaatii trigonometristen funktioiden käyttämistä. Niiden tuloksena saadaan xy-koordinaatioston suunta:
 
