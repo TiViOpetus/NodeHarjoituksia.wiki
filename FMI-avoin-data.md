@@ -354,7 +354,7 @@ Tuulen suunnan laskeminen vaatii trigonometristen funktioiden käyttämistä. Ni
 
 ![Tuulivektorit-Page-3 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/bfa0ec90-cbb4-4064-b994-108c9cffb528)
 
-Kulma voidaan laskea, kun u-vektorin pituus ei ole 0. Jos se on 0, tangentin käänteisfunktiota ei ole olemassa. Lisäksi on huomioitava ovatko u ja v positiivisia vai negatiivisia oikean kulman laskemiseksi. Näin lasketut kulmat on vielä muunnettava ilmansuuntien ilmoittamisessa käytettäviksi kompassiruusun asteiksi. Maantieteessä pohjoinen on 0°, itä 90°, etelä 180° ja länsi 270° ja kiertosuunta myötäpäivään, mutta xy-koordinaatistossa taas 0° on positiivisella x-akselilla, 90° positiiviella y-akselilla, 180° negatiivisella x-akselilla ja 270° negatiivisella y-akselilla ja kiertosuunta vastapäivään.
+Kulma voidaan laskea, mikäli u-vektorin pituus ei ole 0. Jos se on 0, tangentin käänteisfunktiota ei ole olemassa. Lisäksi on huomioitava ovatko u ja v positiivisia vai negatiivisia oikean kulman laskemiseksi. Näin lasketut kulmat on vielä muunnettava tuulen suuntaa ilmaiseviksi asteiksi. Maantieteessä pohjoinen on 0°, itä 90°, etelä 180° ja länsi 270° ja kiertosuunta myötäpäivään, mutta xy-koordinaatistossa taas 0° on positiivisella x-akselilla, 90° positiiviella y-akselilla, 180° negatiivisella x-akselilla ja 270° negatiivisella y-akselilla ja kiertosuunta vastapäivään. Kuvan tuulivektori osoittaa kaakkoon, mutta tuuli ilmoitetaan aina suuntana, josta tuuli puhaltaa, ei suunttaa, johon ilma liikkuu. Tämä edellyttää vielä yhden muunnoksen, jotta saadaan tuulen suunta oikeassa muodossa.
 
 ![Tuulivektorit-Page-3B drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/dfbc0fe8-1035-47ef-84a4-0fc348498b07)
 
