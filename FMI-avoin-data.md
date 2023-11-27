@@ -360,7 +360,7 @@ Kulma voidaan laskea, mikäli u-vektorin pituus ei ole 0. Jos se on 0, tangentin
 ![Tuulivektorit-Page-3B drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/dfbc0fe8-1035-47ef-84a4-0fc348498b07)
 
 
-Asiakaslähtöisesti ajateltuna ennusteet olisi pitänyt laatia siten, että datasta olisi suoraan saatu tuulen nopeus ja tuulen suunta. Nyt datan hyödyntäjä joutuu koodaamaan muunnokset. Tuulen suunnan laskemiseksi voi käyttää `Math.js`-kirjaston `atan2`-funktiota, jolle voidaan antaa suoraan x- ja y-koordinaatti. Funktio palauttaa kulman radiaaneina (piin arvoon suhteutettuna), joka voidaan edelleen muuttaa asteiksi. Nämä taas voidaan muuntaa ilmansuuntien ilmaisemisessa käytettäviksi asteiksi esim. seuraavasti:
+Asiakaslähtöisesti ajateltuna ennusteet olisi pitänyt laatia siten, että datasta olisi suoraan saatu tuulen nopeus ja tuulen suunta. Nyt datan hyödyntäjä joutuu koodaamaan muunnokset. Tuulen suunnan laskemiseksi voi käyttää `Math.js`-kirjaston `atan2`-funktiota, jolle voidaan antaa suoraan x- ja y-koordinaatti. Funktio palauttaa kulman radiaaneina (piin arvoon suhteutettuna), joka voidaan edelleen muuttaa asteiksi. Valitettavasti asteet eivät kasva 0 - 2Π, vaan funktio palauttaa arvoja -Π:n ja Π:n väliltä. Nämä taas voidaan muuntaa ilmansuuntien ilmaisemisessa käytettäviksi asteiksi, mutta se edellyttää ehtojen määrittelyä esim. seuraavasti:
 
 ```javascript
 const wind = (uVector, vVector) => {
