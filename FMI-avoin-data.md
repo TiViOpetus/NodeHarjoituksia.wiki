@@ -369,6 +369,9 @@ let xyAngleRad = Math.atan2(uVector, vVector)
 let xyAngleDeg = xyAngleRad / 360 * 2 * Math.PI
 let windAngle = 270 - xyAngleDeg
 ```
+Seuraavassa kuvassa on perusmääritelmät trigonometriaan liittyvistä käsitteistä:
+
+![Tuulivektorit-Page-4 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/5870d755-2f97-40dd-8cd6-401e8647b27a)
 
 
 
