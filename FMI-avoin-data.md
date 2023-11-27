@@ -344,12 +344,12 @@ Jos tuulen nopeusdataa ei ole saatavilla, mutta vektorimuotoinen data on käytet
 > "Alternatively, the wind vector can be split into two orthogonal components: the zonal wind u ( eastward_wind ) and the meridional wind v ( northward_wind ). Wind speed is instead calculated from the wind components through ws = sqrt(u^2 + v^2) ." 
 
 ### Vektorien yhteenlasku
-Seuraavassa kuvassa on esitetty tuulivektoreiden laskennan taustalla olevaa matematiikkaa. Vektorilaskentaa ei nykyisin enää opeteta yläasteella, mutta se on periaatteessa melko yksinkertaista. Esimerkissä muodostetaan tuulivektori, joka koostuu kahdesta eri vektorista u ja v. Niitä voidaan myös kutsua tuulen vaaka (x) ja pystykomponenteiksi (y) xy-koordinaatistossa. Komonenttien summavektori on varsinainen tuulivektori, jolla on laskettavissa oleva suunta ja suuruus.
+Seuraavassa kuvassa on esitetty tuulivektoreiden laskennan taustalla olevaa matematiikkaa. Vektorilaskentaa ei nykyisin enää opeteta yläasteella, mutta se on periaatteessa melko yksinkertaista. Esimerkissä muodostetaan tuulivektori, joka koostuu kahdesta eri vektorista u ja v. Niitä voidaan myös kutsua tuulen vaaka (x) ja pystykomponenteiksi (y) xy-koordinaatistossa. Komponenttien summavektori on varsinainen tuulivektori, jolla on laskettavissa oleva suunta ja suuruus.
 
 ![Tuulivektorit-Page-2 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/1289bea0-f252-4d27-be5a-67601028af4f)
 
 
-Esimerkissä u-vektorin suuruus on 3 m/s ja v-vektorin suuruus -4 m/s. Neliöiden summa on tällöin 25 ja sen neliöjuuri 5. Tuulen nopeus on tässä tapauksessa 5 m/s.
+Esimerkissä u-vektorin (u-komponentin) suuruus on 3 m/s ja v-vektorin (v-komponentin) suuruus -4 m/s. Neliöiden summa on tällöin 25 ja sen neliöjuuri 5. Tuulen nopeus on tässä tapauksessa 5 m/s.
 
 Tuulen suunnan laskeminen vaatii trigonometristen funktioiden käyttämistä. Niiden tuloksena saadaan xy-koordinaatioston suunta:
 
