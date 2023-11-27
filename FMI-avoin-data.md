@@ -343,6 +343,7 @@ Jos tuulen nopeusdataa ei ole saatavilla, mutta vektorimuotoinen data on käytet
 
 > "Alternatively, the wind vector can be split into two orthogonal components: the zonal wind u ( eastward_wind ) and the meridional wind v ( northward_wind ). Wind speed is instead calculated from the wind components through ws = sqrt(u^2 + v^2) ." Myös tästä linkistä löytyy tietoa tuulivektoreiden käytöstä ja laskennasta: http://colaweb.gmu.edu/dev/clim301/lectures/wind/wind-uv
 
+### Vektorien yhteenlasku
 Seuraavassa kuvassa on esitetty tuulivektoreiden laskennan taustalla olevaa matematiikkaa. Vektorilaskentaa ei nykyisin enää opeteta yläasteella, mutta se on periaatteessa melko yksinkertaista. Esimerkissä muodostetaan tuulivektori, joka koostuu kahdesta eri vektorista u ja v. Niitä voidaan myös kutsua tuulen vaaka (x) ja pystykomponenteiksi (y) xy-koordinaatistossa. Komonenttien summavektori on varsinainen tuulivektori, jolla on laskettavissa oleva suunta ja suuruus.
 
 ![Tuulivektorit-Page-2 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/1289bea0-f252-4d27-be5a-67601028af4f)
