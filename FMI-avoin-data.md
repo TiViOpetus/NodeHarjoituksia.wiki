@@ -317,8 +317,10 @@ Säähavainnoissa ja -ennusteissa käytetään eri parametrien nimi. Seuraavassa
 | Havainto | Ennuste | Tarkoitus |
 |---|---|---|
 t2m | Temperature | Lämpötila C
-ws_10min | WindSpeedMS | Tuulen nopeus m/s
-wd_10min | WindDirection | Tuulen suunta asteina
+ws_10min | - | Tuulen nopeus m/s
+wd_10min | - | Tuulen suunta asteina
+- | WindUMS | Tuulivektorin x-komponentti
+- | WindVMS | Tuulivektorin y-komponentti
 
 ## Sovelluksessa käytetyt kyselyt
 
