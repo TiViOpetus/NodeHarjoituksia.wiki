@@ -339,6 +339,11 @@ Ennuste voidaan kysyä valmiiksi tallennetulla kysylyllä, jota täydennetään 
 
 `https://opendata.fmi.fi/wfs/fin?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=ecmwf::forecast::surface::point::timevaluepair&place=Turku&parameters=Temperature` 
 
+Säähavaintoja ja ennusteita varten on luotu seuraava käsitemalli. `weather_station`-taulussa on sääasemien nimi- ja sijaintitiedot. Tauluissa, joiden nimi päättyy `_observation` on säähavaintoja aikasarjana. Eri sääparametreille on omat taulunsa. Sääennusteiden taulut ovat `_forecast`-päätteisiä. Myös niissä on käytetty aikasarjadataa. Valitettavasti havainto- ja ennustedatan rakenne on erilainen, joka lisää työmäärää sovelluksen ohjelmoinnissa.
+
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/5fb417d8-9b0e-4909-9fd8-10b266bc9748)
+
+
 Ennusteen data tietokannan taulussa näyttää seuraavalta:
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/717a8ce3-d162-468a-a26b-a3f3761eb822)
