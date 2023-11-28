@@ -364,7 +364,8 @@ Kulmat voidaan ilmoittaa radiaaneina tai asteina. Radiaanit kertovat yksikköymp
 
 ![Tuulivektorit-Page-3B drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/dfbc0fe8-1035-47ef-84a4-0fc348498b07)
 
-Radiaanit voi muuttaa matemaattisiksi asteiksi: kulmaRad / 2Π * 360°
+Radiaanit voi muuttaa matemaattisiksi asteiksi: `kulmaRad / 2Π * 360°`
+
 ![Tuulivektorit-Page-2 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/1289bea0-f252-4d27-be5a-67601028af4f)
 
 Esimerkissä u-vektorin (u-komponentin) suuruus on 3 m/s ja v-vektorin (v-komponentin) suuruus -4 m/s. Neliöiden summa on tällöin 25 ja sen neliöjuuri 5. Tuulen nopeus on tässä tapauksessa 5 m/s.
