@@ -346,6 +346,23 @@ Jos tuulen nopeusdataa ei ole saatavilla, mutta vektorimuotoinen data on käytet
 ### Vektorien yhteenlasku
 Seuraavassa kuvassa on esitetty tuulivektoreiden laskennan taustalla olevaa matematiikkaa. Vektorilaskentaa ei nykyisin enää opeteta yläasteella, mutta se on periaatteessa melko yksinkertaista. Esimerkissä muodostetaan tuulivektori, joka koostuu kahdesta eri vektorista u ja v. Niitä voidaan myös kutsua tuulen vaaka (x) ja pystykomponenteiksi (y) xy-koordinaatistossa. Komponenttien summavektori on varsinainen tuulivektori, jolla on laskettavissa oleva suunta ja suuruus.
 
+Suuntien laskemiseen tarvitaan trigonometrisia funktioita, jotka voidaan määritellä ns. yksikköympyrän avulla:
+
+Seuraavassa kuvassa on perusmääritelmät trigonometriaan liittyvistä käsitteistä:
+
+![Tuulivektorit-Page-4 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/5870d755-2f97-40dd-8cd6-401e8647b27a)
+
+Kulmat voidaan ilmoittaa radiaaneina tai asteina. Radiaanit kertovat yksikköympyrän kaaren pituuden. Asteita käytettäessä täysi ympyrä on 360°. Maantieteessä ilman suunnat ilmaistaan asteina siten, että pohjoinen on 0 astetta, itä 90°, etelä 180° ja länsi 270°. Matemaattiset asteet ja maantieteelliset asteet määritellään eri tavoin.
+
+| Radiaanit | Matem. asteet | Maantiet. asteet | Ilmansuunta
+|---|---|---|---|
+0 | 0 | 90 | itä 
+Π/4  | 45 | 45 | koillinen
+Π/2, neljännesympyrä | 90 | 0 | pohjoinen
+Π, puoliympyrä | 180 | 270 | länsi
+2Π, täysympyrä | 360 | 90 | itä
+
+Radiaanit voi muuttaa matemaattisiksi asteiksi: kulmaRad / 2Π * 360°
 ![Tuulivektorit-Page-2 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/1289bea0-f252-4d27-be5a-67601028af4f)
 
 
@@ -415,9 +432,7 @@ console.log('u = -3, v = -4', wind(-3, -4))
 
 
 ```
-Seuraavassa kuvassa on perusmääritelmät trigonometriaan liittyvistä käsitteistä:
 
-![Tuulivektorit-Page-4 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/5870d755-2f97-40dd-8cd6-401e8647b27a)
 
 
 
