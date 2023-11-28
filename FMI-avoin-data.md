@@ -322,6 +322,8 @@ wd_10min | _puuttuu_ | Tuulen suunta asteina
 _puuttuu_ | WindUMS | Tuulivektorin x-komponentti
  _puuttuu_ | WindVMS | Tuulivektorin y-komponentti
 
+> :bulb: Ilmailussa ja merenkulussa tuuli ilmoitetaan solmuina. Tästä syystä parametrien nimissä on MS (m/s). Solmu on nopeusyksikkö meripeninkulmaa tunnissa. Meripeninkulman pituus on 1852 m, paitsi Englantilaisissa merkikartoissa se on 1854 m. Tuulen nopeuden voi karkeasti muuttaa solmuista metreiksi sekunissa jakamalla solmut kahdella. Koska tunnissa on 3600 sekuntia 1852 m/h on n. 0,5 m/s tai 1 m/s on 2 kt. 
+
 ## Sovelluksessa käytetyt kyselyt
 
 Sovelluksessa voidaan käyttää useita eri tyyppisiä kyselyitä. Helpointa on kuitenkin käyttää aika-arvo-pareja tuottavia kyselyitä.
