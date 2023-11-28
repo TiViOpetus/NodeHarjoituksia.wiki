@@ -362,9 +362,10 @@ Kulmat voidaan ilmoittaa radiaaneina tai asteina. Radiaanit kertovat yksikköymp
 Π, puoliympyrä | 180 | 270 | länsi
 2Π, täysympyrä | 360 | 90 | itä
 
+![Tuulivektorit-Page-3B drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/dfbc0fe8-1035-47ef-84a4-0fc348498b07)
+
 Radiaanit voi muuttaa matemaattisiksi asteiksi: kulmaRad / 2Π * 360°
 ![Tuulivektorit-Page-2 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/1289bea0-f252-4d27-be5a-67601028af4f)
-
 
 Esimerkissä u-vektorin (u-komponentin) suuruus on 3 m/s ja v-vektorin (v-komponentin) suuruus -4 m/s. Neliöiden summa on tällöin 25 ja sen neliöjuuri 5. Tuulen nopeus on tässä tapauksessa 5 m/s.
 
@@ -373,9 +374,6 @@ Tuulen suunnan laskeminen vaatii trigonometristen funktioiden käyttämistä. Ni
 ![Tuulivektorit-Page-3 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/bfa0ec90-cbb4-4064-b994-108c9cffb528)
 
 Kulma voidaan laskea, mikäli u-vektorin pituus ei ole 0. Jos se on 0, tangentin käänteisfunktiota ei ole olemassa. Lisäksi on huomioitava ovatko u ja v positiivisia vai negatiivisia oikean kulman laskemiseksi. Näin lasketut kulmat on vielä muunnettava tuulen suuntaa ilmaiseviksi asteiksi. Maantieteessä pohjoinen on 0°, itä 90°, etelä 180° ja länsi 270° ja kiertosuunta myötäpäivään, mutta xy-koordinaatistossa taas 0° on positiivisella x-akselilla, 90° positiiviella y-akselilla, 180° negatiivisella x-akselilla ja 270° negatiivisella y-akselilla ja kiertosuunta vastapäivään. Kuvan tuulivektori osoittaa kaakkoon, mutta tuuli ilmoitetaan aina suuntana, josta tuuli puhaltaa, ei siis suuntana, johon ilma liikkuu. Tämä edellyttää vielä yhden muunnoksen, jotta saadaan tuulen suunta oikeassa muodossa (luoteistuuli).
-
-![Tuulivektorit-Page-3B drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/dfbc0fe8-1035-47ef-84a4-0fc348498b07)
-
 
 Asiakaslähtöisesti ajateltuna ennusteet olisi pitänyt laatia siten, että datasta olisi suoraan saatu tuulen nopeus ja tuulen suunta. Nyt datan hyödyntäjä joutuu koodaamaan muunnokset. Tuulen suunnan laskemiseksi voi käyttää `Math.js`-kirjaston `atan2`-funktiota, jolle voidaan antaa suoraan x- ja y-koordinaatti. Funktio palauttaa kulman radiaaneina (piin arvoon suhteutettuna), joka voidaan edelleen muuttaa asteiksi. Valitettavasti asteet eivät kasva 0 - 2Π, vaan funktio palauttaa arvoja -Π:n ja Π:n väliltä. Nämä taas voidaan muuntaa ilmansuuntien ilmaisemisessa käytettäviksi asteiksi, mutta se edellyttää ehtojen määrittelyä esim. seuraavasti:
 
