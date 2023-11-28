@@ -428,10 +428,23 @@ console.log('u = 3, v = -4', wind(3, -4))
 console.log('u = -3, v = 4', wind(-3, 4))
 console.log('u = -3, v = -4', wind(-3, -4))
 
+// Important to test cases when a component is 0
+console.log('u = 0, v = 4', wind(0, 4))
+console.log('u = 4, v = 0', wind(4, 0))
+console.log('u = 0, v = 0', wind(0, 0))
 
 
 ```
-
+Teoreettisesti ajateltuna viimeinen testi tuottaa väärän tuloksen, koska 0-vektorilla ei ole mitään kulmaa. Sovelluksen kannalta riittää, että tuulen nopeus on 0, jolloin suunnalla ei ole väliä. Viimeisten testin tulos näyttää seuraavalta:
+```
+u = 0, v = 0 {
+  xyAngleRad: 0,
+  xyAngleDeg: 0,
+  geographicAngle: 90,
+  windAngle: 270,
+  windSpeed: 0
+}
+```
 
 
 
