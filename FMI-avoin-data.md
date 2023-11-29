@@ -457,7 +457,7 @@ u = 0, v = 0 {
   windSpeed: 0
 }
 ```
-
+Matemaattiset funktiot voi myös hakea `mathjs`-kirjastosta, kuten repositorion `getFMIDataExample.js`-moduulissa on tehty. Moduuli sisältää kolme luokkaa, jotka mahdollistavat havainto- ja ennustedatan lukemisen ja tallentamisen tietokantaan sekä tuulivektorin käsittelyn. 
 
 
 
