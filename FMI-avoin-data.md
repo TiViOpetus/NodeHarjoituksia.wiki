@@ -339,18 +339,19 @@ Ennuste voidaan kysyä valmiiksi tallennetulla kysylyllä, jota täydennetään 
 
 `https://opendata.fmi.fi/wfs/fin?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=ecmwf::forecast::surface::point::timevaluepair&place=Turku&parameters=Temperature` 
 
+### Ennusteiden ja havaintojen tallennus tietokantaan
+
 Säähavaintoja ja ennusteita varten on luotu seuraava käsitemalli. `weather_station`-taulussa on sääasemien nimi- ja sijaintitiedot. Tauluissa, joiden nimi päättyy `_observation` on säähavaintoja aikasarjana. Eri sääparametreille on omat taulunsa. Sääennusteiden taulut ovat `_forecast`-päätteisiä. Myös niissä on käytetty aikasarjadataa. Valitettavasti havainto- ja ennustedatan rakenne on erilainen, joka lisää työmäärää sovelluksen ohjelmoinnissa.
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/5fb417d8-9b0e-4909-9fd8-10b266bc9748)
 
+> :warning: SQL Power Architect -ohjelmassa ei ole tietotyyppiä `timestamp with time zone`, minkä vuoksi kaavioissa on tietotyyppinä `timestamp`. Sen voi kuitenkin muuttaa taulujen luontikoodissa, jolloin saadaan suoraan oikea tietotyyppi käyttöön. Sen voi myös muuntaa jälkikäteen.
 
 Ennusteen data tietokannan taulussa näyttää seuraavalta:
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/717a8ce3-d162-468a-a26b-a3f3761eb822)
 
-> :warning: SQL Power Architect -ohjelmassa ei ole tietotyyppiä `timestamp with time zone`, minkä vuoksi kaavioissa on tietotyyppinä `timestamp`. Sen voi kuitenkin muuttaa taulujen luontikoodissa, jolloin saadaan suoraan oikea tietotyyppi käyttöön. Sen voi myös muuntaa jälkikäteen.
-
-Jos tuulen nopeusdataa ei ole saatavilla, mutta vektorimuotoinen data on käytettävissä voi noudattaa seuraavaa ohjetta:
+Jos tuulen nopeusdataa ei ole saatavilla (ennusteiden aikasarjassa se on `NaN`), mutta vektorimuotoinen data on käytettävissä voi noudattaa seuraavaa ohjetta:
 
 > "Alternatively, the wind vector can be split into two orthogonal components: the zonal wind u ( eastward_wind ) and the meridional wind v ( northward_wind ). Wind speed is instead calculated from the wind components through ws = sqrt(u^2 + v^2) ." 
 
