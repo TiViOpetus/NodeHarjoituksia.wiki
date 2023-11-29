@@ -348,6 +348,8 @@ Ennusteen data tietokannan taulussa näyttää seuraavalta:
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/717a8ce3-d162-468a-a26b-a3f3761eb822)
 
+> :warning: SQL Power Architect -ohjelmassa ei ole tietotyyppiä `timestamp with time zone`, minkä vuoksi kaavioissa on tietotyyppinä `timestamp`. Sen voi kuitenkin muuttaa taulujen luontikoodissa, jolloin saadaan suoraan oikea tietotyyppi käyttöön. Sen voi myös muuntaa jälkikäteen.
+
 Jos tuulen nopeusdataa ei ole saatavilla, mutta vektorimuotoinen data on käytettävissä voi noudattaa seuraavaa ohjetta:
 
 > "Alternatively, the wind vector can be split into two orthogonal components: the zonal wind u ( eastward_wind ) and the meridional wind v ( northward_wind ). Wind speed is instead calculated from the wind components through ws = sqrt(u^2 + v^2) ." 
