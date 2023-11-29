@@ -353,7 +353,7 @@ Ennusteen data tietokannan taulussa näyttää seuraavalta:
 
 Jos tuulen nopeusdataa ei ole saatavilla (ennusteiden aikasarjassa se on `NaN`), mutta vektorimuotoinen data on käytettävissä voi noudattaa seuraavaa ohjetta:
 
-> "Alternatively, the wind vector can be split into two orthogonal components: the zonal wind u ( eastward_wind ) and the meridional wind v ( northward_wind ). Wind speed is instead calculated from the wind components through ws = sqrt(u^2 + v^2) ." 
+> "Alternatively, the wind vector can be split into two orthogonal components: the zonal wind u ( eastward_wind ) and the meridional wind v ( northward_wind ). Wind speed is instead calculated from the wind components through ws = sqrt(u^2 + v^2) ." Termi zonal wind vittaa esim. Transverse Mercator karttaprojektioissa käytettyihin vyöhykkeisiin (zone), jotka on määritelty itä-länsi-suunnassa (Suomi on vyöhykkeellä 35) ja termi meridional viittaa meridiaaniviivoihin, jotka ovat pohjois-etelä-suuntaisia.
 
 ### Vektorien yhteenlasku
 Seuraavassa kuvassa on esitetty tuulivektoreiden laskennan taustalla olevaa matematiikkaa. Vektorilaskentaa ei nykyisin enää opeteta yläasteella, mutta se on periaatteessa melko yksinkertaista. Esimerkissä muodostetaan tuulivektori, joka koostuu kahdesta eri vektorista u ja v. Niitä voidaan myös kutsua tuulen vaaka (x) ja pystykomponenteiksi (y) xy-koordinaatistossa. Komponenttien summavektori on varsinainen tuulivektori, jolla on laskettavissa oleva suunta ja suuruus.
@@ -376,7 +376,7 @@ Kulmat voidaan ilmoittaa radiaaneina tai asteina. Radiaanit kertovat yksikköymp
 
 ![Tuulivektorit-Page-3B drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/dfbc0fe8-1035-47ef-84a4-0fc348498b07)
 
-Radiaanit voi muuttaa matemaattisiksi asteiksi: `kulmaRad / 2Π * 360°`
+Radiaanit voi muuttaa matemaattisiksi asteiksi: `kulmaRad / 2π * 360°`
 
 ![Tuulivektorit-Page-2 drawio](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/1289bea0-f252-4d27-be5a-67601028af4f)
 
@@ -388,7 +388,7 @@ Tuulen suunnan laskeminen vaatii trigonometristen funktioiden käyttämistä. Ni
 
 Kulma voidaan laskea, mikäli u-vektorin pituus ei ole 0. Jos se on 0, tangentin käänteisfunktiota ei ole olemassa. Lisäksi on huomioitava ovatko u ja v positiivisia vai negatiivisia oikean kulman laskemiseksi. Näin lasketut kulmat on vielä muunnettava tuulen suuntaa ilmaiseviksi asteiksi. Maantieteessä pohjoinen on 0°, itä 90°, etelä 180° ja länsi 270° ja kiertosuunta myötäpäivään, mutta xy-koordinaatistossa taas 0° on positiivisella x-akselilla, 90° positiiviella y-akselilla, 180° negatiivisella x-akselilla ja 270° negatiivisella y-akselilla ja kiertosuunta vastapäivään. Kuvan tuulivektori osoittaa kaakkoon, mutta tuuli ilmoitetaan aina suuntana, josta tuuli puhaltaa, ei siis suuntana, johon ilma liikkuu. Tämä edellyttää vielä yhden muunnoksen, jotta saadaan tuulen suunta oikeassa muodossa (luoteistuuli).
 
-Asiakaslähtöisesti ajateltuna ennusteet olisi pitänyt laatia siten, että datasta olisi suoraan saatu tuulen nopeus ja tuulen suunta. Nyt datan hyödyntäjä joutuu koodaamaan muunnokset. Tuulen suunnan laskemiseksi voi käyttää `Math.js`-kirjaston `atan2`-funktiota, jolle voidaan antaa suoraan x- ja y-koordinaatti. Funktio palauttaa kulman radiaaneina (ympyrän kehään suhteutettuna), joka voidaan edelleen muuttaa asteiksi. Valitettavasti asteet eivät kasva 0 - 2Π, vaan funktio palauttaa arvoja -Π:n ja Π:n väliltä. Nämä taas voidaan muuntaa ilmansuuntien ilmaisemisessa käytettäviksi asteiksi, mutta se edellyttää ehtojen määrittelyä esim. seuraavasti:
+Asiakaslähtöisesti ajateltuna ennusteet olisi pitänyt laatia siten, että datasta olisi suoraan saatu tuulen nopeus ja tuulen suunta. Nyt datan hyödyntäjä joutuu koodaamaan muunnokset. Tuulen suunnan laskemiseksi voi käyttää `Math.js`-kirjaston `atan2`-funktiota, jolle voidaan antaa suoraan x- ja y-koordinaatti. Funktio palauttaa kulman radiaaneina (ympyrän kehään suhteutettuna), joka voidaan edelleen muuttaa asteiksi. Valitettavasti asteet eivät kasva 0 - 2π, vaan funktio palauttaa arvoja -π:n ja π:n väliltä. Nämä taas voidaan muuntaa ilmansuuntien ilmaisemisessa käytettäviksi asteiksi, mutta se edellyttää ehtojen määrittelyä esim. seuraavasti:
 
 ```javascript
 const wind = (uVector, vVector) => {
