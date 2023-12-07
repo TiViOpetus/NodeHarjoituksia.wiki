@@ -463,8 +463,8 @@ Funktion palauttamat arvot ilmenevät seuraavasta taulukosta:
 
 | Avain | Selostus |
 |---|---|
-`xyAngleRad` | xy-koordinaatiston kulma radiaaneina, matematiikassa 0 .. 2π, funktiossa 0 .. π .. -π
-`xyAngleDeg` | xy-koordinaatiston kulma asteina, matematiikassa 0 .. 360, funktiossa 0 .. 180 .. -180
-`geographicAngle: 90` | Vastaava maantieteelinen (ilman)suunta 0 .. 360
-`windAngle` | Tuulen suunta. Vastakkainen suunta tuulivektorin suuntaan nähden
+`xyAngleRad` | xy-koordinaatiston kulma radiaaneina, matematiikassa 0 .. 2π, funktiossa 0 .. π, 0 .. -π
+`xyAngleDeg` | xy-koordinaatiston kulma asteina, matematiikassa 0 .. 360°, funktiossa 0 .. 180°, 0 .. -180°
+`geographicAngle` | Vastaava maantieteelinen (ilman)suunta 0 .. 360°
+`windAngle` | Tuulen suunta. Vastakkainen suunta tuulivektorin suuntaan nähden 0 .. 360°
 
