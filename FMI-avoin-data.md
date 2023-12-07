@@ -459,5 +459,12 @@ u = 0, v = 0 {
 ```
 Matemaattiset funktiot voi myös hakea `mathjs`-kirjastosta, kuten repositorion `getFMIDataExample.js`-moduulissa on tehty. Moduuli sisältää kolme luokkaa, jotka mahdollistavat havainto- ja ennustedatan lukemisen ja tallentamisen tietokantaan sekä tuulivektorin käsittelyn. 
 
+Funktion palauttamat arvot ilmenevät seuraavasta taulukosta:
 
+| Avain | Selostus |
+|---|---|
+`xyAngleRad` | xy-koordinaatiston kulma radiaaneina, matematiikassa 0 .. 2π, funktiossa 0 .. π .. -π
+`xyAngleDeg` | xy-koordinaatiston kulma asteina, matematiikassa 0 .. 360, funktiossa 0 .. 180 .. -180
+`geographicAngle: 90` | Vastaava maantieteelinen (ilman)suunta 0 .. 360
+`windAngle` | Tuulen suunta. Vastakkainen suunta tuulivektorin suuntaan nähden
 
