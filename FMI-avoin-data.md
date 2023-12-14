@@ -468,3 +468,6 @@ Funktion palauttamat arvot ilmenevät seuraavasta taulukosta:
 `geographicAngle` | Vastaava maantieteelinen (ilman)suunta 0 .. 360°
 `windAngle` | Tuulen suunta. Vastakkainen suunta tuulivektorin suuntaan nähden 0 .. 360°
 
+Edellisissä esimerkeissä haettiin dataa yksittäisestä sääparametrista. Toinen vaihtoehto on hakea kerralla kaikki sääparametrit. Tällöin ongelmaksi muodostuu se, että aikaleimat ja säätiedot ovat eri XML-poluissa. Lisäksi Ilmatieteenlaitos ilmoittaa aikamäärät epästandardissa muodossa. Dokumentaation mukaan ne ovat UNIX-epookissa, mutta todellisuudessa ne ovat sekunteja. Ne on kerrottava 1000:lla, jotta konversio ISO-standardin mukaisiksi aikaleimoiksi onnistuu. Sandro ratkaisi ongelman seuraavalla [koodilla.](https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/MultiPointCoverageEx/SandroSolutionMulti.js)
+
+Koodia käytettäessä pitää muistaa, että tietokantaan on luotava sopiva taulu ja että esimerkin tietokanta-asetukset eivät välttämättä toimi suoraan omassa koneessa, vaan koodia on muutettava vastaamaan omia asetuksia.
