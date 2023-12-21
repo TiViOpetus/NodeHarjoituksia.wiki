@@ -21,6 +21,8 @@ Näyttötehtävässä on sanallinen kuvaus siitä, mitä asiakas haluaa. Tarkemp
 ## Asiakkaan tarpeet
 Asiakas haluaa, että **SmartHome**-sovellukseen tulee sivu, joka ennustaa sähkön hintaa 12 tuntia eteenpäin säätietojen perusteella. Säätiedot saadaan olemassa olevan koodin perusteella, mutta tietokantaan tarvitaan lisää tauluja ja näkymiä ennusteen tekemiseen. Kehitystiimi luo ennustamista varten tekoälyä hyödyntävän moduulin, jota käyttämällä ennustetaulukko saadaan luotua ja näytettyä se sovelluksen web-sivulla. Tekoälykirjastona käytetään `brain.js`-kirjastoa. Suunnitteluvaiheessa voi myös kokeilla ja arvioida ennusteiden luotettavuutta **Orange Datamaining**-sovelluksen työkaluilla.
 
+Kirjaston käyttöön tututustumme vuoden vaihteen jälkeen tekemällä erillisen harjoituksen, jossa luodaan malli ja testataan sen toimintaa.
+
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/caa2cf72-809b-4610-81ee-ee1cd299e08b)
 
 
