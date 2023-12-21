@@ -9,8 +9,41 @@ Tutkinnon perusteissa olevat arvioitavat asiat:
 * viestii tekniset asiat asiakaslähtöisesti
 * osallistuu version katselmointiin
 
+* Opiskelija suunnittelee ohjelmiston toteutuksen
+* asettaa kehitystiimin kanssa toteutettavat toiminnot tärkeysjärjestykseen
+* jakaa kehitystiimin kanssa toteutettavat toiminnot tehtäviksi
+* suunnittelee ja arvioi kehitystiimin kanssa tehtävien toteuttamista
+
 Näyttötehtävässä on sanallinen kuvaus siitä, mitä asiakas haluaa. Tarkempia tietoja saa kysymällä opettajalta, joka edustaa tilaajaa. Katselmointi tehdään esittelemällä jokin moduuli tai luokka jonka on itse kirjoittanut ja testannut. Tämä pitää myös kirjata **projektiin** joka on tallennettu githubiin. Projektiin määritellään tarvittavat tehtävät ja kuka tehtävän hoitaa.
 
 ## Asiakkaan tarpeet
 Asiakas haluaa, että **SmartHome**-sovellukseen tulee sivu, joka ennustaa sähkön hintaa 12 tuntia eteenpäin säätietojen perusteella. Säätiedot saadaan olemassa olevan koodin perusteella, mutta tietokantaan tarvitaan lisää tauluja ja näkymiä ennusteen tekemiseen. Kehitystiimi luo ennustamista varten tekoälyä hyödyntävän moduulin, jota käyttämällä ennustetaulukko saadaan luotua ja näytettyä se sovelluksen web-sivulla.
+
+### Sääennustetiedot
+Pääosa Suomen väestöstä on keskittynyt suuriin kaupunkeihin ja niiden ympäristöön. Yksi merkittävimmistä sähkön hintaan vaikuttavista tekijöistä on lämmitystarve. Asiakas haluaa, että sovellus hakee lämpötilaennusteet suurimmista kaupungeista:
+* Helsinki
+* Turku
+* Tampere
+* Oulu
+
+Pääosa sähön hintaa laskevasta tuulivoimasta tuotetaan pohjanlahden rannikolla sijaitsevissa tuulivoimaloissa. Ohjelmointitiimi selvittää Tuulivoimayhdistyksen nettisivujen avulla vähintään 4 sääasemaa, joista saadaan tuulivoiman tärkeimpien tuotantoalueiden tuulitiedot.
+
+Tekoälynä käytetään **neuroverkkoa**, jolle opetusaineistona annetaan seuraavat tiedot:
+* kellon aika
+* viikon päivä
+* lämpötila
+* tuulen nopeus
+* sähkön tuntihinta
+
+Lämpö- ja tuulitietojen tulee olla vähintään 4:ltä paikkakunnalta.
+
+## Tietovarastot
+* Opiskelija kehittää ohjelmiston toimintalogiikkaa ja tietovarastoyhteyksiä
+* kehittää ohjelmiston toimintalogiikkaa
+* valitsee ohjelmistoon sopivan tietovaraston
+* toteuttaa yhteyden tietovarastoon
+* hyödyntää rajapintoja ja käsittelee tietoa
+* arvioi ohjelmiston tietoturvaa
+
+Osaaminen näytetään luomalla tarvittavat taulut ja näkymät PostgreSQL-tietokantaan, tallentamalla Ilmatieteen laitoksen ennustedataa tietokantaan ja lukemalla dataa näkymästä tai tauluista siten, että tekoälykirjasto pystyy ennustamaan tuntihinnan. Koska sääennusteita päivitetään tunneittain, ennustetauluihin pitää tallentaa päivityksen päivämäärä ja kellonaika. Tietoturvan arviointi tehdään tiimiä haastattelemalla.
 
