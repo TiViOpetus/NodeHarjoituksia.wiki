@@ -56,12 +56,12 @@ Lämpö- ja tuulitietojen tulee olla vähintään 4:ltä paikkakunnalta.
 
 Osaaminen näytetään luomalla tarvittavat taulut ja näkymät PostgreSQL-tietokantaan, tallentamalla Ilmatieteen laitoksen ennustedataa tietokantaan ja lukemalla dataa näkymästä tai tauluista siten, että tekoälykirjasto pystyy ennustamaan tuntihinnan. Koska sääennusteita päivitetään tunneittain, ennustetauluihin pitää tallentaa päivityksen päivämäärä ja kellonaika. Tietoturvan arviointi tehdään tiimiä haastattelemalla.
 
+## Versiohallinta ja julkaiseminen
+
 * Opiskelija versioi ja julkaisee ohjelman
 * käyttää versionhallintaa
 * liittää ohjelman osan olemassa olevaan versioon
 * julkaisee ohjelman tuotantoympäristöön
-
-## Versiohallinta ja julkaiseminen
 
 Versiohallinta hoidetaan **git**:n Github:n avulla. Näytölle luodaan oma repositorio tai sen voi tehdä syksyn harjoituksen repositorioon. Jos luodaan uusi repositorio, siihen tuodaan syksyn harjoituksen aikana kirjoitettu koodi `main`-haaraan. Sen jälkeen luodaan `naytto`-haara, johon kirjoitetaan näytön vaatima ohjelmakoodi ja tietokantaobjektien luontiskriptit SQL-kielellä. Ohjelma julkaistaan Githubissa, vaikka harjoittelemme myös **Docker**-kontin luomisen sovelluksesta. Se ei kuitenkaan kuulu näyttöön.
 
