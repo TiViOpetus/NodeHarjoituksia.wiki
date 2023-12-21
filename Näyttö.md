@@ -31,7 +31,7 @@ Pääosa Suomen väestöstä on keskittynyt suuriin kaupunkeihin ja niiden ympä
 * Tampere
 * Oulu
 
-Pääosa sähkön hintaa laskevasta tuulivoimasta tuotetaan pohjanlahden rannikolla sijaitsevissa tuulivoimaloissa. Ohjelmointitiimi selvittää Tuulivoimayhdistyksen nettisivujen avulla vähintään 4 sääasemaa, joista saadaan tuulivoiman tärkeimpien tuotantoalueiden tuulitiedot.
+Pääosa sähkön hintaa laskevasta tuulivoimasta tuotetaan pohjanlahden rannikolla sijaitsevissa tuulivoimaloissa. Ohjelmointitiimi selvittää Tuulivoimayhdistyksen nettisivujen (https://tuulivoimayhdistys.fi/tuulivoima-suomessa/kartta) avulla vähintään 4 sääasemaa, joista saadaan tuulivoiman tärkeimpien tuotantoalueiden tuulitiedot.
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/62e323d9-8052-494d-97a0-526a9b4537e5)
 
