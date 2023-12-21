@@ -14,20 +14,21 @@ Tutkinnon perusteissa olevat arvioitavat asiat:
 * jakaa kehitystiimin kanssa toteutettavat toiminnot tehtäviksi
 * suunnittelee ja arvioi kehitystiimin kanssa tehtävien toteuttamista
 
-Näyttötehtävässä on sanallinen kuvaus siitä, mitä asiakas haluaa. Tarkempia tietoja saa kysymällä opettajalta, joka edustaa tilaajaa. Katselmointi tehdään esittelemällä jokin moduuli tai luokka jonka on itse kirjoittanut ja testannut. Tämä pitää myös kirjata **projektiin** joka on tallennettu githubiin. Projektiin määritellään tarvittavat tehtävät ja kuka tehtävän hoitaa.
+Näyttötehtävässä on sanallinen kuvaus siitä, mitä asiakas haluaa. Tarkempia tietoja saa kysymällä opettajalta, joka edustaa tilaajaa. Katselmointi tehdään esittelemällä jokin moduuli tai luokka, jonka on itse kirjoittanut ja testannut. Tämä pitää myös kirjata **projektiin** joka on tallennettu githubiin. Projektiin määritellään tarvittavat tehtävät ja kuka tehtävän hoitaa.
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/c9bf7257-5622-4e26-9efe-9761cfaccdc5)
 
 ## Asiakkaan tarpeet
 Asiakas haluaa, että **SmartHome**-sovellukseen tulee sivu, joka ennustaa sähkön hintaa 12 tuntia eteenpäin säätietojen perusteella. Säätiedot saadaan olemassa olevan koodin perusteella, mutta tietokantaan tarvitaan lisää tauluja ja näkymiä ennusteen tekemiseen. Kehitystiimi luo ennustamista varten tekoälyä hyödyntävän moduulin, jota käyttämällä ennustetaulukko saadaan luotua ja näytettyä se sovelluksen web-sivulla. Tekoälykirjastona käytetään `brain.js`-kirjastoa. Suunnitteluvaiheessa voi myös kokeilla ja arvioida ennusteiden luotettavuutta **Orange Datamaining**-sovelluksen työkaluilla.
 
-Kirjaston käyttöön tututustumme vuoden vaihteen jälkeen tekemällä erillisen harjoituksen, jossa luodaan malli ja testataan sen toimintaa.
+Kirjaston käyttöön tututustumme vuoden vaihteen jälkeen tekemällä erillisen harjoituksen, jossa luodaan jokin ennustemalli ja testataan sen toimintaa.
 
 ![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/caa2cf72-809b-4610-81ee-ee1cd299e08b)
 
 
 ### Sääennustetiedot
 Pääosa Suomen väestöstä on keskittynyt suuriin kaupunkeihin ja niiden ympäristöön. Yksi merkittävimmistä sähkön hintaan vaikuttavista tekijöistä on lämmitystarve. Sähkön hintakehityksen kuvaajia tutkimalla nähdään, että sähkön hinnassa ja kulutuksessa on piikkejä, jotka sijoittuvat aamulla 8 - 9 välille ja 16 - 19 väliseen aikaan. Arkipäivisin kulutus on viikonloppuja suurempaa. Asiakas haluaa, että sovellus hakee lämpötilaennusteet suurimmista kaupungeista:
+
 * Helsinki
 * Turku
 * Tampere
@@ -39,6 +40,7 @@ Pääosa sähkön hintaa laskevasta tuulivoimasta tuotetaan pohjanlahden ranniko
 
 
 Tekoälynä käytetään `brain.js`-kirjaston **neuroverkkoa**, jolle opetusaineistona annetaan seuraavat tiedot:
+
 * kellon aika
 * viikon päivä
 * lämpötila
