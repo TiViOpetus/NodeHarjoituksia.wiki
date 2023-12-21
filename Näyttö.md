@@ -20,7 +20,7 @@ Näyttötehtävässä on sanallinen kuvaus siitä, mitä asiakas haluaa. Tarkemp
 Asiakas haluaa, että **SmartHome**-sovellukseen tulee sivu, joka ennustaa sähkön hintaa 12 tuntia eteenpäin säätietojen perusteella. Säätiedot saadaan olemassa olevan koodin perusteella, mutta tietokantaan tarvitaan lisää tauluja ja näkymiä ennusteen tekemiseen. Kehitystiimi luo ennustamista varten tekoälyä hyödyntävän moduulin, jota käyttämällä ennustetaulukko saadaan luotua ja näytettyä se sovelluksen web-sivulla. Tekoälykirjastona käytetään `brain.js`-kirjastoa. Suunnitteluvaiheessa voi myös kokeilla ja arvioida ennusteiden luotettavuutta **Orange Datamaining**-sovelluksen työkaluilla.
 
 ### Sääennustetiedot
-Pääosa Suomen väestöstä on keskittynyt suuriin kaupunkeihin ja niiden ympäristöön. Yksi merkittävimmistä sähkön hintaan vaikuttavista tekijöistä on lämmitystarve. Asiakas haluaa, että sovellus hakee lämpötilaennusteet suurimmista kaupungeista:
+Pääosa Suomen väestöstä on keskittynyt suuriin kaupunkeihin ja niiden ympäristöön. Yksi merkittävimmistä sähkön hintaan vaikuttavista tekijöistä on lämmitystarve. Sähkön hintakehityksen kuvaajia tutkimalla nähdään, että sähkön hinnassa ja kulutuksessa on piikkejä, jotka sijoittuvat aamulla 8 - 9 välille ja 16 - 19 väliseen aikaan. Arkipäivisin kulutus on viikonloppuja suurempaa. Asiakas haluaa, että sovellus hakee lämpötilaennusteet suurimmista kaupungeista:
 * Helsinki
 * Turku
 * Tampere
@@ -28,7 +28,7 @@ Pääosa Suomen väestöstä on keskittynyt suuriin kaupunkeihin ja niiden ympä
 
 Pääosa sähkön hintaa laskevasta tuulivoimasta tuotetaan pohjanlahden rannikolla sijaitsevissa tuulivoimaloissa. Ohjelmointitiimi selvittää Tuulivoimayhdistyksen nettisivujen avulla vähintään 4 sääasemaa, joista saadaan tuulivoiman tärkeimpien tuotantoalueiden tuulitiedot.
 
-Tekoälynä käytetään **neuroverkkoa**, jolle opetusaineistona annetaan seuraavat tiedot:
+Tekoälynä käytetään `brain.js`-kirjaston **neuroverkkoa**, jolle opetusaineistona annetaan seuraavat tiedot:
 * kellon aika
 * viikon päivä
 * lämpötila
