@@ -1,6 +1,6 @@
 # Ohelmistokehitystiimin jäsenenä toimiminen
 
-Näyttö arvioidaan haastattelemalla ja erilliseen **github-repositorioon** tallennetun koodin ja projektisuunnitelman avulla. 
+Näyttö arvioidaan haastattelemalla ja erilliseen **github-repositorioon** tallennetun koodin ja projektisuunnitelman avulla. Näyttö tehdään ryhmänä, koska keskeisin arvioitava asia on tiimissä ja tiiminä toimiminen. Näyttä kattaa myös ohjelmointi-osan kehitystiimin jäsenenä toimimisen.
 
 Tutkinnon perusteissa olevat arvioitavat asiat:
  
