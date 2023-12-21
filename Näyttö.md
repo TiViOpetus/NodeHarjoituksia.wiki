@@ -16,6 +16,8 @@ Tutkinnon perusteissa olevat arvioitavat asiat:
 
 Näyttötehtävässä on sanallinen kuvaus siitä, mitä asiakas haluaa. Tarkempia tietoja saa kysymällä opettajalta, joka edustaa tilaajaa. Katselmointi tehdään esittelemällä jokin moduuli tai luokka jonka on itse kirjoittanut ja testannut. Tämä pitää myös kirjata **projektiin** joka on tallennettu githubiin. Projektiin määritellään tarvittavat tehtävät ja kuka tehtävän hoitaa.
 
+![image](https://github.com/TiViOpetus/NodeHarjoituksia/assets/24242044/c9bf7257-5622-4e26-9efe-9761cfaccdc5)
+
 ## Asiakkaan tarpeet
 Asiakas haluaa, että **SmartHome**-sovellukseen tulee sivu, joka ennustaa sähkön hintaa 12 tuntia eteenpäin säätietojen perusteella. Säätiedot saadaan olemassa olevan koodin perusteella, mutta tietokantaan tarvitaan lisää tauluja ja näkymiä ennusteen tekemiseen. Kehitystiimi luo ennustamista varten tekoälyä hyödyntävän moduulin, jota käyttämällä ennustetaulukko saadaan luotua ja näytettyä se sovelluksen web-sivulla. Tekoälykirjastona käytetään `brain.js`-kirjastoa. Suunnitteluvaiheessa voi myös kokeilla ja arvioida ennusteiden luotettavuutta **Orange Datamaining**-sovelluksen työkaluilla.
 
